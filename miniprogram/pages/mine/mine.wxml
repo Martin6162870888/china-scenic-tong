@@ -1,0 +1,68 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+
+  <view class="head">
+    <view class="head-title">{{t.m_title}}</view>
+    <view class="head-sub">{{t.m_sub}}</view>
+  </view>
+
+  <!-- 语言切换：入境用户一进「我的」就能改，不必翻到帮助里 -->
+  <view class="lang-card">
+    <view class="lang-head">
+      <view class="lang-t">{{t.m_lang}}</view>
+      <view class="lang-sub">{{t.m_lang_sub}}</view>
+    </view>
+    <view class="lang-grid">
+      <view
+        class="lang-chip {{lang === item.v ? 'lang-on' : ''}}"
+        wx:for="{{langs}}"
+        wx:key="v"
+        data-v="{{item.v}}"
+        bindtap="onLang"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{loaded && !list.length}}">
+    <view class="empty-t">{{t.m_empty_t}}</view>
+    <view class="empty-d">{{t.m_empty_d}}</view>
+    <view class="btn btn-primary empty-btn" bindtap="onHome">{{t.m_empty_btn}}</view>
+  </view>
+
+  <view class="list" wx:if="{{list.length}}">
+    <view class="item" wx:for="{{list}}" wx:key="time">
+      <view class="item-top">
+        <view class="item-type">{{item.type}}</view>
+        <view class="item-status">{{t.m_status}}</view>
+      </view>
+      <view class="item-row">
+        <text class="item-k">{{t.m_k_city}}</text>
+        <text class="item-v">{{item.city}}</text>
+      </view>
+      <view class="item-row">
+        <text class="item-k">{{t.m_k_pt}}</text>
+        <text class="item-v">{{item.people}}{{item.date ? ' · ' + item.date : ''}}</text>
+      </view>
+      <view class="item-row">
+        <text class="item-k">{{t.m_k_ct}}</text>
+        <text class="item-v">{{item.name}} {{item.phone}}</text>
+      </view>
+      <view class="item-foot">
+        <text class="item-from">{{item.from}}</text>
+        <text class="item-time">{{item.time}}</text>
+      </view>
+    </view>
+
+    <view class="tip">{{t.m_tip}}</view>
+
+    <view class="clear" bindtap="onClear">{{t.m_clear}}</view>
+  </view>
+
+  <view class="other">
+    <view class="other-item" bindtap="onFeedback">
+      <view class="other-t">{{t.m_other_t}}</view>
+      <view class="other-d">{{t.m_other_d}}</view>
+      <view class="other-go">{{t.m_other_go}}</view>
+    </view>
+  </view>
+
+</view>

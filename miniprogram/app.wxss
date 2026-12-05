@@ -1,0 +1,236 @@
+page {
+    min-height: 100%;
+    background: #F7F5F0;
+    color: #1A1D1A;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 28rpx;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+view, text, input, textarea, scroll-view {
+    box-sizing: border-box;
+}
+
+/* ---------- 通用容器 ---------- */
+.wrap {
+    padding: 0 32rpx;
+}
+
+.card {
+    background: #FFFFFF;
+    border-radius: 28rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    border: 1rpx solid rgba(31, 77, 61, 0.06);
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 48rpx 0 24rpx;
+}
+
+.section-title {
+    font-size: 34rpx;
+    font-weight: 600;
+    letter-spacing: 0.5rpx;
+    color: #1A1D1A;
+}
+
+.section-sub {
+    font-size: 24rpx;
+    color: #8A928C;
+}
+
+/* ---------- 文本 ---------- */
+.h1 {
+    font-size: 48rpx;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 1rpx;
+}
+
+.h2 {
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.body {
+    font-size: 28rpx;
+    color: #4A544D;
+    line-height: 1.75;
+}
+
+.muted {
+    font-size: 24rpx;
+    color: #8A928C;
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+    display: inline-block;
+    font-size: 22rpx;
+    color: #1F4D3D;
+    background: #EAF0EC;
+    border-radius: 8rpx;
+    padding: 6rpx 14rpx;
+    margin: 0 12rpx 12rpx 0;
+    line-height: 1.4;
+}
+
+.tag-sand {
+    color: #7A5A34;
+    background: #F3E9DC;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 96rpx;
+    border-radius: 999rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+}
+
+.btn-primary {
+    background: #1F4D3D;
+    color: #FFFFFF;
+}
+
+.btn-primary:active {
+    background: #16362B;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #1F4D3D;
+    border: 1rpx solid rgba(31, 77, 61, 0.25);
+}
+
+.btn-disabled {
+    background: #D8D9D4;
+    color: #9A9E98;
+}
+
+/* ---------- 数据行 ---------- */
+.kv {
+    display: flex;
+    align-items: flex-start;
+    padding: 18rpx 0;
+    border-bottom: 1rpx solid rgba(31, 77, 61, 0.07);
+}
+
+.kv:last-child {
+    border-bottom: none;
+}
+
+.kv-k {
+    width: 168rpx;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    color: #8A928C;
+}
+
+.kv-v {
+    flex: 1;
+    font-size: 26rpx;
+    color: #2A302C;
+    line-height: 1.65;
+}
+
+/* 区间价的补充说明（口径、来源），比正文更轻 */
+.kv-sub {
+    display: block;
+    margin-top: 4rpx;
+    font-size: 21rpx;
+    color: #9A9E98;
+    line-height: 1.5;
+}
+
+/* 价格数值单独提亮，让区间两端一眼分得清 */
+.kv-num {
+    font-weight: 600;
+    color: #A9772E;
+}
+
+/* ---------- 状态 ---------- */
+.state {
+    padding: 120rpx 48rpx;
+    text-align: center;
+}
+
+.state-text {
+    font-size: 26rpx;
+    color: #8A928C;
+    line-height: 1.8;
+}
+
+.state-action {
+    margin-top: 32rpx;
+    display: inline-block;
+    font-size: 28rpx;
+    color: #1F4D3D;
+    border-bottom: 1rpx solid rgba(31, 77, 61, 0.3);
+    padding-bottom: 4rpx;
+}
+
+.divider {
+    height: 1rpx;
+    background: rgba(31, 77, 61, 0.08);
+    margin: 24rpx 0;
+}
+
+/* ---------- 多语种：RTL 与说明条 ---------- */
+
+/* 阿拉伯语等从右向左书写的语言：整页镜像 */
+.rtl {
+    direction: rtl;
+}
+
+/* 指示性箭头跟着翻转，否则指向反了 */
+.rtl .flow-arrow,
+.rtl .row-arrow,
+.rtl .nav-g,
+.rtl .fb-go,
+.rtl .other-go {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* 价格、电话、数字仍是左到右，避免「¥120」被排成「120¥」 */
+.rtl .kv-num,
+.rtl .bar-price,
+.rtl .item-price,
+.rtl .phone-num,
+.rtl .counter {
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+/* 详情页：非中文界面提示景区原名与简介为中文 */
+.names-hint {
+    margin: 0 0 24rpx;
+    padding: 20rpx 24rpx;
+    background: rgba(31, 77, 61, 0.06);
+    border-radius: 16rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #5D6B62;
+}
+
+/* 隐私政策：语言版本说明 */
+.lang-note {
+    margin: 16rpx 0 28rpx;
+    padding: 18rpx 22rpx;
+    background: rgba(31, 77, 61, 0.06);
+    border-radius: 14rpx;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #5D6B62;
+}

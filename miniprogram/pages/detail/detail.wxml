@@ -1,0 +1,116 @@
+<view class="page {{rtl ? 'rtl' : ''}}" wx:if="{{viewState === 'ready'}}">
+
+  <!-- 头部 -->
+  <view class="head {{spot.tone}}">
+    <view class="head-mark">{{spot.initial}}</view>
+    <view class="head-name">{{spot.name}}</view>
+    <view class="head-sub">{{spot.city}}{{spot.level ? ' · ' + spot.level : ''}} · {{spot.category}}</view>
+    <view class="head-grade" wx:if="{{spot.grade}}">{{spot.grade}} {{t.d_grade}}</view>
+    <view class="head-group" wx:if="{{spot.group}}">{{spot.group}}</view>
+    <view class="head-highlight" wx:if="{{spot.highlight}}">{{spot.highlight}}</view>
+  </view>
+
+  <view class="wrap">
+
+    <!-- 非中文界面时说明：景区原名与简介为中文，顾问会在方案里翻译 -->
+    <view class="names-hint" wx:if="{{namesHint}}">{{namesHint}}</view>
+
+    <!-- 接待能力 -->
+    <view class="card caps-card">
+      <view class="card-title">{{t.d_cap_title}}</view>
+      <view class="caps">
+        <view class="cap" wx:for="{{caps}}" wx:key="k">
+          <view class="cap-v {{item.on ? '' : 'cap-pending'}}">{{item.v}}</view>
+          <view class="cap-k">{{item.k}}</view>
+        </view>
+      </view>
+      <view class="caps-tip">{{t.d_cap_tip}}</view>
+    </view>
+
+    <!-- 关键信息 -->
+    <view class="card">
+      <view class="card-title">{{t.d_info_title}}</view>
+      <view class="kv" wx:for="{{infos}}" wx:key="k">
+        <view class="kv-k">{{item.k}}</view>
+        <view class="kv-v {{item.num ? 'kv-num' : ''}}">{{item.v}}<text class="kv-sub" wx:if="{{item.sub}}">{{item.sub}}</text></view>
+      </view>
+      <view class="source-line">{{feeNote}}</view>
+    </view>
+
+    <!-- 到达与配套 -->
+    <view class="card" wx:if="{{practical.length}}">
+      <view class="card-title">{{t.d_practical}}</view>
+      <view class="kv" wx:for="{{practical}}" wx:key="k">
+        <view class="kv-k">{{item.k}}</view>
+        <view class="kv-v">{{item.v}}</view>
+      </view>
+      <view class="nav-row" wx:if="{{geo}}" bindtap="onNav">
+        <text class="nav-ico">◎</text>
+        <text class="nav-t">{{t.d_nav}}</text>
+        <text class="nav-g">›</text>
+      </view>
+      <view class="pending-line" wx:if="{{practicalPending > 0}}">{{pendingText}}</view>
+      <view class="source-line" wx:if="{{sourceText}}">{{sourceText}}</view>
+    </view>
+
+    <!-- 配套设施 -->
+    <view class="card" wx:if="{{facilities.length}}">
+      <view class="card-title">{{t.d_fac}}</view>
+      <view class="wrap-tags">
+        <text class="tag" wx:for="{{facilities}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="note-line" wx:if="{{infoNote}}">{{infoNote}}</view>
+    </view>
+
+    <!-- 可做的项目 -->
+    <view class="card">
+      <view class="card-title">{{t.d_proj}}</view>
+      <view class="wrap-tags">
+        <text class="tag" wx:for="{{spot.projects}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view wx:if="{{spot.intro}}">
+        <view class="divider"></view>
+        <view class="note-text">{{spot.intro}}</view>
+      </view>
+    </view>
+
+    <!-- 接待条件说明 -->
+    <view class="card card-plain" wx:if="{{spot.note}}">
+      <view class="card-title">{{t.d_note_title}}</view>
+      <view class="note-text">{{spot.note}}</view>
+    </view>
+
+    <view class="tags-row" wx:if="{{spot.tags.length}}">
+      <text class="tag tag-sand" wx:for="{{spot.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <view class="fb-line" bindtap="onFeedback">
+      <text class="fb-line-t">{{t.d_fb_t}}</text>
+      <text class="fb-line-g">{{t.d_fb_g}}</text>
+    </view>
+
+  </view>
+
+  <!-- 底部固定操作 -->
+  <view class="bar">
+    <view class="bar-left">
+      <view class="bar-price" wx:if="{{spot.priceText}}">
+        <text class="bar-kind" wx:if="{{spot.priceKind}}">{{spot.priceKind === 'pp' ? t.l_pp : t.l_ticket}}</text>{{spot.priceText}}<text class="bar-unit">{{spot.priceUnit}}</text>
+      </view>
+      <view class="bar-price" wx:else>{{t.d_no_price}}</view>
+      <view class="bar-note">{{t.d_bar_note}}</view>
+    </view>
+    <view class="bar-btn" bindtap="onWant">{{t.d_bar_btn}}</view>
+  </view>
+
+</view>
+
+<view class="state" wx:elif="{{viewState === 'loading'}}">
+  <view class="spinner"></view>
+  <view class="state-text">{{t.d_loading}}</view>
+</view>
+
+<view class="state" wx:else>
+  <view class="state-text">{{errorMsg}}</view>
+  <view class="state-action" bindtap="handleRetry">{{t.retry}}</view>
+</view>

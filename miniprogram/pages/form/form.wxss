@@ -1,0 +1,197 @@
+.page {
+    min-height: 100vh;
+    padding: 0 32rpx 60rpx;
+}
+
+/* ---------- 引导 ---------- */
+.intro {
+    padding: 36rpx 4rpx 28rpx;
+}
+
+.intro-title {
+    font-size: 44rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+}
+
+.intro-desc {
+    margin-top: 14rpx;
+    font-size: 25rpx;
+    color: #6B756E;
+    line-height: 1.75;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+    background: #FFFFFF;
+    border-radius: 28rpx;
+    padding: 28rpx 28rpx 8rpx;
+    margin-bottom: 22rpx;
+    border: 1rpx solid rgba(31, 77, 61, 0.06);
+}
+
+.card-title {
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #8A928C;
+    letter-spacing: 2rpx;
+    padding-bottom: 18rpx;
+}
+
+/* ---------- 表单行 ---------- */
+.row {
+    display: flex;
+    align-items: center;
+    min-height: 96rpx;
+    border-bottom: 1rpx solid rgba(31, 77, 61, 0.07);
+}
+
+.row-last {
+    border-bottom: none;
+}
+
+.row-k {
+    width: 190rpx;
+    flex-shrink: 0;
+    font-size: 28rpx;
+    color: #3A433C;
+}
+
+.req {
+    color: #C0563F;
+    margin-left: 4rpx;
+}
+
+.row-v {
+    flex: 1;
+    font-size: 28rpx;
+    color: #1A1D1A;
+    text-align: right;
+    padding-right: 8rpx;
+}
+
+.row-arrow {
+    font-size: 32rpx;
+    color: #C4C9C3;
+    margin-left: 8rpx;
+    line-height: 1;
+}
+
+.row-input {
+    flex: 1;
+    height: 96rpx;
+    font-size: 28rpx;
+    color: #1A1D1A;
+    text-align: right;
+}
+
+.row-input-left {
+    text-align: right;
+}
+
+.row-unit {
+    font-size: 26rpx;
+    color: #8A928C;
+    margin-left: 8rpx;
+}
+
+.ph {
+    color: #B7BCB6;
+}
+
+switch {
+    transform: scale(0.82);
+    transform-origin: right center;
+    margin-left: 6rpx;
+}
+
+/* ---------- 意向景区 ---------- */
+.pre {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20rpx;
+}
+
+.pre-main {
+    flex: 1;
+}
+
+.pre-label {
+    font-size: 22rpx;
+    color: #8A928C;
+}
+
+.pre-name {
+    margin-top: 6rpx;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1F4D3D;
+}
+
+.pre-clear {
+    font-size: 24rpx;
+    color: #8A928C;
+    border-bottom: 1rpx solid rgba(31, 77, 61, 0.2);
+    padding-bottom: 2rpx;
+}
+
+/* ---------- 备注 ---------- */
+.note {
+    width: 100%;
+    height: 160rpx;
+    font-size: 27rpx;
+    color: #1A1D1A;
+    line-height: 1.7;
+    padding: 8rpx 0;
+}
+
+.note-count {
+    text-align: right;
+    font-size: 21rpx;
+    color: #B7BCB6;
+    padding-bottom: 20rpx;
+}
+
+/* ---------- 底部 ---------- */
+.privacy {
+    padding: 8rpx 8rpx 28rpx;
+    font-size: 21rpx;
+    color: #A8AEA7;
+    line-height: 1.7;
+}
+
+.agree-row {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 2rpx;
+}
+
+.agree-row checkbox {
+    transform: scale(0.72);
+    transform-origin: left center;
+    margin-right: -6rpx;
+}
+
+.agree-text {
+    font-size: 21rpx;
+    color: #A8AEA7;
+    line-height: 1.9;
+}
+
+.foot {
+    padding-bottom: 40rpx;
+}
+
+.foot-note {
+    margin-top: 18rpx;
+    text-align: center;
+    font-size: 21rpx;
+    color: #A8AEA7;
+}
+
+/* 隐私政策入口：比正文略深一档，暗示可点击 */
+.privacy-link {
+    color: #1F4D3D;
+    text-decoration: underline;
+}

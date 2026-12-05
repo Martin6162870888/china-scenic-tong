@@ -1,0 +1,14 @@
+{
+  "name": "scenic-ops-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "China景区游玩通 · 运营管理后台",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/build-seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,38 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+
+  <view class="hero">
+    <view class="tick"></view>
+    <view class="hero-title">{{t.s_title}}</view>
+    <view class="hero-sub" wx:if="{{name}}">{{subNamed}}</view>
+    <view class="hero-sub" wx:else>{{t.s_sub}}</view>
+  </view>
+
+  <view class="phone-card" wx:if="{{phone}}">
+    <view class="phone-label">{{t.s_phone_l}}</view>
+    <view class="phone-num">{{phone}}</view>
+    <view class="phone-note">{{t.s_phone_n}}</view>
+  </view>
+
+  <view class="steps">
+    <view class="steps-title">{{t.s_steps}}</view>
+    <view class="step" wx:for="{{steps}}" wx:key="n">
+      <view class="step-n">{{item.n}}</view>
+      <view class="step-main">
+        <view class="step-t">{{item.t}}</view>
+        <view class="step-d">{{item.d}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips">
+    <view class="tips-title">{{t.s_tips_t}}</view>
+    <view class="tips-d">{{t.s_tips_d}}</view>
+  </view>
+
+  <view class="foot">
+    <view class="btn btn-primary" bindtap="onHome">{{t.s_home}}</view>
+    <view class="foot-link" bindtap="onMine">{{t.s_mine}}</view>
+    <view class="foot-link" bindtap="onAgain">{{t.s_again}}</view>
+  </view>
+
+</view>

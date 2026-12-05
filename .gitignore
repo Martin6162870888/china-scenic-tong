@@ -1,0 +1,48 @@
+# ── 依赖与构建产物 ─────────────────────────────
+node_modules/
+miniprogram_npm/
+dist/
+build/
+*.tsbuildinfo
+
+# ── 运行时数据（含客户联系方式，永不入库）─────
+admin/data/store.json
+admin/data/store.json.tmp
+admin/data/*.bak
+*.sqlite
+*.db
+
+# ── 密钥与环境 ────────────────────────────────
+.env
+.env.*
+!.env.example
+.server.env
+*.pem
+*.key
+secrets/
+
+# ── 数据生产中间产物（原始抓取数据体量大）─────
+data-harvest/
+*.jsonl
+!admin/data/seed.json
+
+# ── 系统与编辑器 ──────────────────────────────
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.workbuddy/
+
+# ── 日志与缓存 ────────────────────────────────
+*.log
+logs/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ── 物料与历史归档 ────────────────────────────
+output/
+*.zip

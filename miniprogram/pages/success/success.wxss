@@ -1,0 +1,167 @@
+.page {
+    min-height: 100vh;
+    padding: 0 32rpx 60rpx;
+}
+
+/* ---------- 头部 ---------- */
+.hero {
+    padding: 72rpx 0 48rpx;
+    text-align: center;
+}
+
+.tick {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: 50%;
+    background: #EAF0EC;
+    margin: 0 auto 32rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tick::after {
+    content: '';
+    display: block;
+    width: 46rpx;
+    height: 24rpx;
+    border-left: 7rpx solid #1F4D3D;
+    border-bottom: 7rpx solid #1F4D3D;
+    transform: rotate(-45deg);
+    margin-top: -8rpx;
+    margin-left: 4rpx;
+}
+
+.hero-title {
+    font-size: 48rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+}
+
+.hero-sub {
+    margin-top: 14rpx;
+    font-size: 26rpx;
+    color: #6B756E;
+}
+
+/* ---------- 手机号 ---------- */
+.phone-card {
+    background: #1F4D3D;
+    border-radius: 28rpx;
+    padding: 36rpx 32rpx;
+    text-align: center;
+    margin-bottom: 24rpx;
+}
+
+.phone-label {
+    font-size: 22rpx;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 2rpx;
+}
+
+.phone-num {
+    margin-top: 12rpx;
+    font-size: 52rpx;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: 4rpx;
+}
+
+.phone-note {
+    margin-top: 14rpx;
+    font-size: 21rpx;
+    color: rgba(255, 255, 255, 0.42);
+}
+
+/* ---------- 步骤 ---------- */
+.steps {
+    background: #FFFFFF;
+    border-radius: 28rpx;
+    padding: 32rpx 28rpx;
+    margin-bottom: 22rpx;
+    border: 1rpx solid rgba(31, 77, 61, 0.06);
+}
+
+.steps-title {
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #8A928C;
+    letter-spacing: 2rpx;
+    margin-bottom: 8rpx;
+}
+
+.step {
+    display: flex;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid rgba(31, 77, 61, 0.07);
+}
+
+.step:last-child {
+    border-bottom: none;
+}
+
+.step-n {
+    width: 44rpx;
+    height: 44rpx;
+    border-radius: 50%;
+    background: #EAF0EC;
+    color: #1F4D3D;
+    font-size: 22rpx;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 20rpx;
+    margin-top: 4rpx;
+}
+
+.step-main {
+    flex: 1;
+}
+
+.step-t {
+    font-size: 29rpx;
+    font-weight: 600;
+    color: #1A1D1A;
+}
+
+.step-d {
+    margin-top: 8rpx;
+    font-size: 25rpx;
+    color: #6B756E;
+    line-height: 1.7;
+}
+
+/* ---------- 提示 ---------- */
+.tips {
+    background: #FCFBF7;
+    border-radius: 24rpx;
+    padding: 28rpx;
+    border: 1rpx solid rgba(200, 162, 122, 0.22);
+}
+
+.tips-title {
+    font-size: 25rpx;
+    font-weight: 600;
+    color: #A9772E;
+}
+
+.tips-d {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: #6B756E;
+    line-height: 1.75;
+}
+
+/* ---------- 底部 ---------- */
+.foot {
+    margin-top: 44rpx;
+}
+
+.foot-link {
+    margin-top: 28rpx;
+    text-align: center;
+    font-size: 25rpx;
+    color: #8A928C;
+}

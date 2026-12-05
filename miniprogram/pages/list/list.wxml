@@ -1,0 +1,81 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+
+  <!-- 城市群切换 -->
+  <scroll-view class="tabs" scroll-x="true" enable-flex="true">
+    <view
+      class="tab {{activeTab === item.v ? 'tab-on' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="v"
+      data-key="{{item.v}}"
+      bindtap="onTab"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <!-- 人数筛选 -->
+  <scroll-view class="sub-tabs" scroll-x="true" enable-flex="true">
+    <view
+      class="sub-tab {{people === item.v ? 'sub-tab-on' : ''}}"
+      wx:for="{{peopleTabs}}"
+      wx:key="v"
+      data-v="{{item.v}}"
+      bindtap="onPeople"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <view class="count" wx:if="{{viewState === 'ready'}}">{{heroText}}</view>
+
+  <view class="state" wx:if="{{viewState === 'loading'}}">
+    <view class="spinner"></view>
+    <view class="state-text">{{t.l_filtering}}</view>
+  </view>
+
+  <view class="state" wx:elif="{{viewState === 'error'}}">
+    <view class="state-text">{{errorMsg}}</view>
+    <view class="state-action" bindtap="handleRetry">{{t.retry}}</view>
+  </view>
+
+  <view class="state" wx:elif="{{viewState === 'empty'}}">
+    <view class="state-text">{{t.l_nomatch}}</view>
+    <view class="state-text">{{t.l_nomatch2}}</view>
+    <view class="state-action" bindtap="onWant">{{t.l_want}}</view>
+  </view>
+
+  <view wx:else>
+    <view
+      class="item"
+      wx:for="{{spots}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onOpen"
+    >
+      <view class="item-top">
+        <view class="item-mark {{item.tone}}">{{item.initial}}</view>
+        <view class="item-head">
+          <view class="item-name-row">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-grade" wx:if="{{item.grade}}">{{item.grade}}</text>
+          </view>
+          <view class="item-sub">{{item.city}}{{item.group ? ' · ' + item.group : ''}}</view>
+        </view>
+        <view class="item-price" wx:if="{{item.price || item.free}}">
+          <text class="item-price-k">{{item.priceKind === 'pp' ? t.l_pp : t.l_ticket}}</text>{{item.free ? t.l_free : item.price}}
+        </view>
+      </view>
+      <view class="item-highlight" wx:if="{{item.highlight}}">{{item.highlight}}</view>
+      <view class="item-tags">
+        <text class="tag">{{item.fitText}}</text>
+        <text class="tag tag-sand">{{item.category}}</text>
+        <text class="tag tag-price" wx:if="{{item.ticketText}}">{{t.l_ticket}}: {{item.ticketText}}</text>
+        <text class="tag" wx:for="{{item.tags}}" wx:for-item="tt" wx:key="*this">{{tt}}</text>
+      </view>
+    </view>
+
+    <view class="more" wx:if="{{loadingMore}}">{{t.l_loading_more}}</view>
+    <view class="more" wx:elif="{{!hasMore}}">{{noMoreText}}</view>
+  </view>
+
+  <view class="tail">
+    <view class="btn btn-ghost" bindtap="onWant">{{t.l_tail}}</view>
+  </view>
+
+</view>

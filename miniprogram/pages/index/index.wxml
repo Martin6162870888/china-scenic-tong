@@ -1,0 +1,167 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+
+  <!-- 顶部横幅 -->
+  <view class="banner">
+    <view class="banner-kicker">{{t.i_kicker}}</view>
+    <view class="banner-title">{{t.i_title}}</view>
+    <view class="banner-sub">{{t.i_sub}}</view>
+    <view class="banner-tag">{{inlibText}}</view>
+  </view>
+
+  <!-- 提需求（核心转化区） -->
+  <view class="find">
+    <view class="find-head">
+      <view class="find-title">{{t.i_find}}</view>
+      <view class="find-sub">{{t.i_find_sub}}</view>
+    </view>
+
+    <!-- 需求五项：城市 → 时间 → 人数 → 预算 → 类型，按客户决策顺序排 -->
+    <view class="row">
+      <view class="cell cell-full">
+        <view class="cell-k">{{t.i_city}}</view>
+        <input class="cell-input" placeholder="{{t.i_city_ph}}" placeholder-class="ph" value="{{city}}" bindinput="onCityInput" />
+      </view>
+    </view>
+
+    <view class="row row-2">
+      <picker class="cell" mode="date" value="{{date}}" start="{{minDate}}" bindchange="onDate">
+        <view class="cell-k">{{t.i_date}}</view>
+        <view class="cell-v {{date ? '' : 'cell-ph'}}">{{date || t.i_date_ph}}</view>
+      </picker>
+      <picker class="cell" range="{{peopleOptions}}" value="{{peopleIdx}}" bindchange="onPeople">
+        <view class="cell-k">{{t.i_people}}</view>
+        <view class="cell-v">{{peopleOptions[peopleIdx]}}</view>
+      </picker>
+    </view>
+
+    <view class="row row-2">
+      <picker class="cell" range="{{budgets}}" value="{{budgetIdx}}" bindchange="onBudget">
+        <view class="cell-k">{{t.i_budget}}</view>
+        <view class="cell-v">{{budgets[budgetIdx]}}</view>
+      </picker>
+      <picker class="cell" range="{{types}}" value="{{typeIdx}}" bindchange="onType">
+        <view class="cell-k">{{t.i_type}}</view>
+        <view class="cell-v">{{types[typeIdx]}}</view>
+      </picker>
+    </view>
+
+    <view class="row row-2">
+      <view class="cell">
+        <view class="cell-k">{{t.i_name}}</view>
+        <input class="cell-input" placeholder="{{t.i_name_ph}}" placeholder-class="ph" value="{{name}}" bindinput="onNameInput" />
+      </view>
+      <view class="cell">
+        <view class="cell-k">{{t.i_phone}}</view>
+        <input class="cell-input" type="{{phoneType}}" maxlength="{{phoneMax}}" placeholder="{{phonePh}}" placeholder-class="ph" value="{{phone}}" bindinput="onPhoneInput" />
+      </view>
+    </view>
+
+    <view class="btn btn-primary find-btn {{submitting ? 'btn-busy' : ''}}" bindtap="submit">
+      {{submitting ? t.i_submitting : t.i_submit}}
+    </view>
+
+    <view class="flow">
+      <view class="flow-item">
+        <view class="flow-t">{{t.i_f1t}}</view>
+        <view class="flow-d">{{t.i_f1d}}</view>
+      </view>
+      <view class="flow-arrow">›</view>
+      <view class="flow-item">
+        <view class="flow-t">{{t.i_f2t}}</view>
+        <view class="flow-d">{{t.i_f2d}}</view>
+      </view>
+      <view class="flow-arrow">›</view>
+      <view class="flow-item">
+        <view class="flow-t">{{t.i_f3t}}</view>
+        <view class="flow-d">{{t.i_f3d}}</view>
+      </view>
+    </view>
+
+    <view class="find-more" bindtap="onDetail">{{t.i_more}}</view>
+  </view>
+
+  <!-- 热门景区 -->
+  <view class="sec-center">
+    <view class="sec-center-title">{{t.i_hot}}</view>
+  </view>
+  <scroll-view class="hot-tabs" scroll-x="true" enable-flex="true">
+    <view
+      class="hot-tab {{hotTab === item.v ? 'hot-tab-on' : ''}}"
+      wx:for="{{hotTabs}}"
+      wx:key="v"
+      data-key="{{item.v}}"
+      bindtap="onHotTab"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <view class="state state-sm" wx:if="{{hotState === 'loading'}}">
+    <view class="state-text">{{t.i_loading_spot}}</view>
+  </view>
+  <view class="state state-sm" wx:elif="{{hotState === 'empty'}}">
+    <view class="state-text">{{t.i_empty_cluster}}</view>
+  </view>
+  <block wx:else>
+    <scroll-view class="hot-scroll" scroll-x="true" enable-flex="true">
+      <view class="hot-card" wx:for="{{hot}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpenSpot">
+        <view class="hot-cover">
+          <image class="hot-img" wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+          <view class="hot-fallback {{item.tone}}" wx:else>
+            <view class="hot-initial">{{item.initial}}</view>
+          </view>
+          <view class="hot-cat">{{item.category}}</view>
+          <view class="hot-grade" wx:if="{{item.grade}}">{{item.grade}}</view>
+        </view>
+        <view class="hot-name">{{item.name}}</view>
+        <view class="hot-meta">{{item.city}}{{item.group ? ' · ' + item.group : ''}}</view>
+        <view class="hot-fit">{{item.fit}}</view>
+      </view>
+    </scroll-view>
+  </block>
+  <view class="more-btn" bindtap="onAll" wx:if="{{hot.length}}">{{t.i_all}}</view>
+
+  <!-- 按区域找 -->
+  <view class="sec-center">
+    <view class="sec-center-title">{{t.i_cluster}}</view>
+  </view>
+  <view class="cluster-grid">
+    <view
+      class="cluster {{item.tone}}"
+      wx:for="{{clusters}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onPickCluster"
+    >
+      <view class="cluster-line">
+        <view class="cluster-name">{{item.label}}</view>
+        <view class="cluster-count" wx:if="{{item.count}}">{{item.count}}{{t.i_unit_spot}}</view>
+      </view>
+      <view class="cluster-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- 四大优势 -->
+  <view class="sec-center">
+    <view class="sec-center-title">{{t.i_why}}</view>
+  </view>
+  <view class="adv">
+    <view class="adv-item" wx:for="{{advantages}}" wx:key="t">
+      <view class="adv-dot"></view>
+      <view class="adv-main">
+        <view class="adv-t">{{item.t}}</view>
+        <view class="adv-d">{{item.d}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈入口 -->
+  <view class="fb" bindtap="onFeedback">
+    <view class="fb-main">
+      <view class="fb-t">{{t.i_fb_t}}</view>
+      <view class="fb-d">{{t.i_fb_d}}</view>
+    </view>
+    <view class="fb-go">{{t.i_fb_go}}</view>
+  </view>
+
+  <view class="foot">{{t.i_foot}}</view>
+
+</view>

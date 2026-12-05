@@ -1,0 +1,79 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+
+  <view class="head">
+    <view class="head-title">{{t.fb_title}}</view>
+    <view class="head-sub">{{t.fb_sub}}</view>
+  </view>
+
+  <!-- 提交成功 -->
+  <block wx:if="{{done}}">
+    <view class="done">
+      <view class="done-mark">✓</view>
+      <view class="done-t">{{t.fb_done_t}}</view>
+      <view class="done-d">{{t.fb_done_d}}</view>
+      <view class="btn btn-primary done-btn" bindtap="onAgain">{{t.fb_again}}</view>
+      <view class="done-home" bindtap="onHome">{{t.fb_home}}</view>
+    </view>
+  </block>
+
+  <!-- 表单 -->
+  <block wx:else>
+    <view class="block">
+      <view class="block-title">{{t.fb_kind}}</view>
+      <view class="chips">
+        <view
+          class="chip {{kind === item.key ? 'chip-on' : ''}}"
+          wx:for="{{kinds}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          bindtap="onKind"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="block" wx:if="{{scenicName}}">
+      <view class="block-title">{{t.fb_scenic}}</view>
+      <view class="scenic">
+        <view class="scenic-name">{{scenicName}}</view>
+        <view class="scenic-clear" bindtap="onClearScenic">{{t.fb_clear_scenic}}</view>
+      </view>
+    </view>
+
+    <view class="block">
+      <view class="block-title">{{t.fb_content}}<text class="req">{{t.fb_required}}</text></view>
+      <textarea
+        class="ta"
+        placeholder="{{placeholder}}"
+        placeholder-class="ta-ph"
+        value="{{content}}"
+        maxlength="800"
+        bindinput="onContent"
+        auto-height
+      />
+      <view class="counter">{{content.length}} / 800</view>
+    </view>
+
+    <view class="block">
+      <view class="block-title">{{t.fb_contact}}<text class="opt">{{t.fb_optional}}</text></view>
+      <view class="row">
+        <view class="cell">
+          <view class="cell-k">{{t.fb_name}}</view>
+          <input class="cell-input" placeholder="{{t.fb_name_ph}}" placeholder-class="ph" value="{{name}}" bindinput="onName" />
+        </view>
+        <view class="cell">
+          <view class="cell-k">{{t.fb_phone}}</view>
+          <input class="cell-input" type="{{phoneType}}" maxlength="{{phoneMax}}" placeholder="{{t.fb_phone_ph}}" placeholder-class="ph" value="{{phone}}" bindinput="onPhone" />
+        </view>
+      </view>
+    </view>
+
+    <view class="err" wx:if="{{errMsg}}">{{errMsg}}</view>
+
+    <view class="btn btn-primary submit {{submitting ? 'btn-busy' : ''}}" bindtap="submit">
+      {{submitting ? t.f_submitting : t.fb_submit}}
+    </view>
+
+    <view class="note">{{t.fb_note}}</view>
+  </block>
+
+</view>

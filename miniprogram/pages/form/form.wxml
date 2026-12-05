@@ -1,0 +1,184 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+
+  <view class="intro">
+    <view class="intro-title">{{t.f_title}}</view>
+    <view class="intro-desc">{{t.f_desc}}</view>
+  </view>
+
+  <!-- 意向景区 -->
+  <view class="card" wx:if="{{preSpotName}}">
+    <view class="pre">
+      <view class="pre-main">
+        <view class="pre-label">{{t.f_pre}}</view>
+        <view class="pre-name">{{preSpotName}}</view>
+      </view>
+      <view class="pre-clear" bindtap="onClearSpot">{{t.f_change}}</view>
+    </view>
+  </view>
+
+  <!-- 活动信息 -->
+  <view class="card">
+    <view class="card-title">{{t.f_card1}}</view>
+
+    <view class="row">
+      <view class="row-k">{{t.f_people}}<text class="req">*</text></view>
+      <input
+        class="row-input"
+        type="number"
+        placeholder="{{t.f_people_ph}}"
+        placeholder-class="ph"
+        value="{{peopleCount}}"
+        data-key="peopleCount"
+        bindinput="onInput"
+      />
+      <view class="row-unit">{{t.f_unit_person}}</view>
+    </view>
+
+    <picker mode="selector" range="{{days}}" value="{{dayIdx}}" data-key="dayIdx" bindchange="onPick">
+      <view class="row">
+        <view class="row-k">{{t.f_days}}</view>
+        <view class="row-v">{{days[dayIdx]}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{types}}" value="{{typeIdx}}" data-key="typeIdx" bindchange="onPick">
+      <view class="row">
+        <view class="row-k">{{t.f_type}}</view>
+        <view class="row-v">{{types[typeIdx]}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{months}}" range-key="label" value="{{monthIdx}}" data-key="monthIdx" bindchange="onPick">
+      <view class="row">
+        <view class="row-k">{{t.f_time}}</view>
+        <view class="row-v">{{months[monthIdx].label}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{budgets}}" value="{{budgetIdx}}" data-key="budgetIdx" bindchange="onPick">
+      <view class="row row-last">
+        <view class="row-k">{{t.f_budget}}</view>
+        <view class="row-v">{{budgets[budgetIdx]}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 附加需求 -->
+  <view class="card">
+    <view class="card-title">{{t.f_card2}}</view>
+
+    <view class="row">
+      <view class="row-k">{{t.f_hotel}}</view>
+      <view class="row-v">{{t.f_hotel_s}}</view>
+      <switch checked="{{needHotel}}" color="#1F4D3D" data-key="needHotel" bindchange="onSwitch" />
+    </view>
+    <view class="row">
+      <view class="row-k">{{t.f_meal}}</view>
+      <view class="row-v">{{t.f_meal_s}}</view>
+      <switch checked="{{needMeal}}" color="#1F4D3D" data-key="needMeal" bindchange="onSwitch" />
+    </view>
+    <view class="row">
+      <view class="row-k">{{t.f_bus}}</view>
+      <view class="row-v">{{t.f_bus_s}}</view>
+      <switch checked="{{needBus}}" color="#1F4D3D" data-key="needBus" bindchange="onSwitch" />
+    </view>
+    <view class="row row-last">
+      <view class="row-k">{{t.f_coach}}</view>
+      <view class="row-v">{{t.f_coach_s}}</view>
+      <switch checked="{{needCoach}}" color="#1F4D3D" data-key="needCoach" bindchange="onSwitch" />
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="card">
+    <view class="card-title">{{t.f_card3}}</view>
+
+    <view class="row">
+      <view class="row-k">{{t.f_cityfrom}}</view>
+      <input
+        class="row-input row-input-left"
+        placeholder="{{t.f_cityfrom_ph}}"
+        placeholder-class="ph"
+        value="{{cityFrom}}"
+        data-key="cityFrom"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="row">
+      <view class="row-k">{{t.f_company}}</view>
+      <input
+        class="row-input row-input-left"
+        placeholder="{{t.f_company_ph}}"
+        placeholder-class="ph"
+        value="{{company}}"
+        data-key="company"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="row">
+      <view class="row-k">{{t.f_name}}<text class="req">*</text></view>
+      <input
+        class="row-input row-input-left"
+        placeholder="{{t.f_name_ph}}"
+        placeholder-class="ph"
+        value="{{contactName}}"
+        data-key="contactName"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="row row-last">
+      <view class="row-k">{{phoneLabel}}<text class="req">*</text></view>
+      <input
+        class="row-input row-input-left"
+        type="{{phoneType}}"
+        maxlength="{{phoneMax}}"
+        placeholder="{{phonePh}}"
+        placeholder-class="ph"
+        value="{{contactPhone}}"
+        data-key="contactPhone"
+        bindinput="onInput"
+      />
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="card">
+    <view class="card-title">{{t.f_card4}}</view>
+    <textarea
+      class="note"
+      placeholder="{{t.f_note_ph}}"
+      placeholder-class="ph"
+      maxlength="300"
+      value="{{note}}"
+      data-key="note"
+      bindinput="onInput"
+    />
+    <view class="note-count">{{note.length}} / 300</view>
+  </view>
+
+  <view class="privacy">
+    <checkbox-group bindchange="onAgreeChange">
+      <label class="agree-row">
+        <checkbox value="1" checked="{{agreed}}" color="#1F4D3D" />
+        <text class="agree-text">{{t.f_agree}}</text>
+        <text class="privacy-link" catchtap="onPrivacy">{{t.f_agree_link}}</text>
+        <text class="agree-text">{{t.f_agree_post}}</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="foot">
+    <view class="btn {{submitting ? 'btn-disabled' : 'btn-primary'}}" bindtap="submit">
+      {{submitting ? t.f_submitting : t.f_submit}}
+    </view>
+    <view class="foot-note">{{t.f_foot}}</view>
+  </view>
+
+</view>

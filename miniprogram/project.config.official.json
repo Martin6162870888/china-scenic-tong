@@ -1,0 +1,23 @@
+{
+  "description": "企业景区活动场地查询与需求对接",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "wxb032e7c294095d90",
+  "projectname": "China景区游玩通",
+  "miniprogramRoot": "./"
+}

@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/list/list",
+    "pages/detail/detail",
+    "pages/form/form",
+    "pages/success/success",
+    "pages/mine/mine",
+    "pages/feedback/feedback",
+    "pages/privacy/privacy"
+  ],
+  "window": {
+    "navigationBarTitleText": "China景区游玩通",
+    "navigationBarBackgroundColor": "#1F4D3D",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7F5F0",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9A9A93",
+    "selectedColor": "#1F4D3D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的需求"
+      },
+      {
+        "pagePath": "pages/feedback/feedback",
+        "text": "建议反馈"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": true
+}

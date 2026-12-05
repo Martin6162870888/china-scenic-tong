@@ -1,0 +1,246 @@
+const api = require('../../utils/api');
+const guard = require('../../utils/textguard');
+const i18n = require('../../utils/i18n');
+
+const T_KEYS = [
+    'f_title', 'f_desc', 'f_pre', 'f_change', 'f_card1', 'f_card2', 'f_card3', 'f_card4',
+    'f_people', 'f_people_ph', 'f_unit_person', 'f_days', 'f_type', 'f_time', 'f_budget',
+    'f_hotel', 'f_hotel_s', 'f_meal', 'f_meal_s', 'f_bus', 'f_bus_s', 'f_coach', 'f_coach_s',
+    'f_cityfrom', 'f_cityfrom_ph', 'f_company', 'f_company_ph',
+    'f_name', 'f_name_ph', 'f_phone', 'f_phone_ph', 'f_phone_intl', 'f_phone_intl_ph',
+    'f_note_ph', 'f_agree', 'f_agree_link', 'f_agree_post', 'f_submit', 'f_submitting', 'f_foot',
+    'err_people', 'err_people_max', 'err_cname', 'err_phone_bad', 'err_agree',
+];
+
+Page({
+
+    onPrivacy() {
+        wx.navigateTo({ url: '/pages/privacy/privacy' });
+    },
+
+    onAgreeChange(e) {
+        const v = e.detail.value || [];
+        this.setData({ agreed: v.length > 0, errMsg: '' });
+    },
+
+    data: {
+        t: {},
+        rtl: false,
+        days: [],
+        types: [],
+        budgets: [],
+        months: [],
+        dayIdx: 0,
+        typeIdx: 0,   // 默认选中「团队建设」，团建是主力场景
+        budgetIdx: 5,
+        monthIdx: 0,
+
+        phoneType: 'number',
+        phoneMax: 11,
+        phonePh: '',
+        phoneLabel: '',
+        peopleMin: 5,
+
+        peopleCount: '',
+        cityFrom: '',
+        company: '',
+        contactName: '',
+        contactPhone: '',
+        note: '',
+        agreed: false,
+
+        needHotel: true,
+        needMeal: true,
+        needBus: false,
+        needCoach: false,
+
+        preSpotId: 0,
+        preSpotName: '',
+
+        submitting: false,
+        errMsg: '',
+    },
+
+    onLoad(query) {
+        if (query.spotId) {
+            this.setData({
+                preSpotId: Number(query.spotId) || 0,
+                preSpotName: query.spotName ? decodeURIComponent(query.spotName) : '',
+            });
+        }
+        const preset = getApp().globalData.presetSpot;
+        if (preset && preset.name && !this.data.preSpotName) {
+            this.setData({ preSpotId: preset.id || 0, preSpotName: preset.name });
+        }
+        this.applyLang();
+    },
+
+    onShow() {
+        this.applyLang();
+        const app = getApp();
+        if (app && typeof app.applyTabBar === 'function') app.applyTabBar();
+    },
+
+    // 语言可能被改过：只换文案与枚举，不碰用户已填内容
+    onLangChange() {
+        this.applyLang();
+    },
+
+    applyLang() {
+        const isZh = i18n.getLang() === 'zh';
+        this.setData({
+            t: i18n.page(T_KEYS),
+            rtl: i18n.isRTL(),
+            days: i18n.enumList('day'),
+            types: i18n.enumList('type'),
+            budgets: i18n.enumList('budget'),
+            months: i18n.monthOptions(8),
+            phoneType: isZh ? 'number' : 'text',
+            phoneMax: isZh ? 11 : 24,
+            phonePh: isZh ? i18n.t('f_phone_ph') : i18n.t('f_phone_intl_ph'),
+            phoneLabel: isZh ? i18n.t('f_phone') : i18n.t('f_phone_intl'),
+            peopleMin: isZh ? 5 : 1,
+        });
+        wx.setNavigationBarTitle({ title: i18n.t('f_submit') });
+    },
+
+    onInput(e) {
+        const key = e.currentTarget.dataset.key;
+        const patch = {};
+        patch[key] = e.detail.value;
+        this.setData(patch);
+    },
+
+    onPick(e) {
+        const key = e.currentTarget.dataset.key;
+        const patch = {};
+        patch[key] = Number(e.detail.value);
+        this.setData(patch);
+    },
+
+    onSwitch(e) {
+        const key = e.currentTarget.dataset.key;
+        const patch = {};
+        patch[key] = !!e.detail.value;
+        this.setData(patch);
+    },
+
+    onClearSpot() {
+        this.setData({ preSpotId: 0, preSpotName: '' });
+        getApp().globalData.presetSpot = null;
+    },
+
+    submit() {
+        if (this.data.submitting) return;
+
+        const err = this.validate();
+        if (err) {
+            this.setData({ errMsg: err });
+            wx.showToast({ title: err, icon: 'none' });
+            return;
+        }
+
+        if (!this.data.agreed) {
+            const msg = this.data.t.err_agree;
+            this.setData({ errMsg: msg });
+            wx.showToast({ title: msg, icon: 'none' });
+            return;
+        }
+
+        // 官方隐私授权：后台配置了《用户隐私保护指引》会弹微信官方弹窗；
+        // 未配置或基础库过低时直接放行，避免因平台配置缺失卡死提交
+        const go = () => this.doSubmit();
+        if (typeof wx.requirePrivacyAuthorize === 'function') {
+            wx.requirePrivacyAuthorize({ success: go, fail: go });
+        } else {
+            go();
+        }
+    },
+
+    doSubmit() {
+        const g = guard.check(this.data.note || '');
+        if (!g.ok) {
+            this.setData({ errMsg: g.reason });
+            wx.showToast({ title: g.reason, icon: 'none' });
+            return;
+        }
+
+        this.setData({ submitting: true, errMsg: '' });
+
+        const budgetZh = i18n.enumToZh('budget', this.data.budgetIdx);
+        const budgetLast = i18n.enumList('budget').length - 1;
+        const month = this.data.months[this.data.monthIdx] || { v: '时间未定', label: '' };
+        const typeZh = i18n.enumToZh('type', this.data.typeIdx);
+
+        const payload = {
+            contact_name: this.data.contactName.trim(),
+            contact_phone: this.data.contactPhone.trim(),
+            company: this.data.company.trim() || null,
+            people_count: Number(this.data.peopleCount) || null,
+            days: this.data.dayIdx + 1,
+            budget: this.data.budgetIdx === budgetLast ? '还没定，先看方案' : '人均 ' + budgetZh,
+            travel_month: month.v,
+            activity_type: typeZh,
+            city_from: this.data.cityFrom.trim() || null,
+            scenic_id: this.data.preSpotId || null,
+            scenic_name: this.data.preSpotName || null,
+            need_hotel: this.data.needHotel,
+            need_meal: this.data.needMeal,
+            need_bus: this.data.needBus,
+            need_coach: this.data.needCoach,
+            note: this.data.note.trim() || null,
+        };
+
+        api.createLead(payload)
+            .then(() => {
+                const phone = this.data.contactPhone.trim();
+                const masked = phone.length > 7 ? phone.slice(0, 3) + '****' + phone.slice(-4) : phone;
+                // 本地留档，供「我的需求」页回看，存脱敏号
+                try {
+                    const list = wx.getStorageSync('demands') || [];
+                    list.unshift({
+                        created: Date.now(),
+                        name: this.data.contactName.trim(),
+                        phone: masked,
+                        city: this.data.cityFrom.trim(),
+                        peopleText: this.data.peopleCount || '',
+                        type: typeZh,
+                        date: month.v,
+                        fromKey: 'from_full',
+                    });
+                    wx.setStorageSync('demands', list.slice(0, 20));
+                } catch (err) {
+                    // 存储失败不影响提交结果
+                }
+                this.setData({ submitting: false });
+                wx.redirectTo({
+                    url: '/pages/success/success?phone=' + encodeURIComponent(masked) + '&name=' + encodeURIComponent(this.data.contactName.trim()),
+                });
+            })
+            .catch((e) => {
+                this.setData({ submitting: false, errMsg: friendly(e) });
+                wx.showToast({ title: i18n.t('err_submit'), icon: 'none' });
+            });
+    },
+
+    validate() {
+        const t = this.data.t;
+        const isZh = i18n.getLang() === 'zh';
+        const min = this.data.peopleMin;
+        const people = Number(this.data.peopleCount);
+        if (!people || people < min) return t.err_people;
+        if (people > 5000) return t.err_people_max;
+        if (!this.data.contactName.trim()) return t.err_cname;
+        const phone = this.data.contactPhone.trim();
+        const phoneOk = isZh ? /^1[3-9]\d{9}$/.test(phone) : /^[+\d][\d\s\-()]{5,23}$/.test(phone);
+        if (!phoneOk) return t.err_phone_bad;
+        return '';
+    },
+});
+
+function friendly(e) {
+    if (!e) return i18n.t('err_submit');
+    if (e.code === '42P01') return i18n.t('err_table');
+    if (e.code === '42501') return i18n.t('err_submit_perm');
+    return e.message || i18n.t('net_bad');
+}

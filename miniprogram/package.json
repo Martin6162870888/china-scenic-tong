@@ -1,0 +1,9 @@
+{
+  "name": "scenic-mice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "China景区游玩通 - 企业会议团建需求与景区能力对接",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655"
+  }
+}

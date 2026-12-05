@@ -1,0 +1,56 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+  <view class="doc">
+    <view class="doc-title">{{t.p_title}}</view>
+    <view class="doc-date">{{t.p_date}}</view>
+    <view class="lang-note" wx:if="{{langNote}}">{{langNote}}</view>
+
+    <view class="sec">
+      <view class="h">{{t.p_1h}}</view>
+      <view class="p">{{t.p_1p1}}</view>
+      <view class="p">{{t.p_1p2}}</view>
+      <view class="p">{{t.p_1p3}}</view>
+      <view class="p">{{t.p_1p4}}</view>
+      <view class="p">{{t.p_1p5}}</view>
+      <view class="p">{{t.p_1p6}}</view>
+    </view>
+
+    <view class="sec">
+      <view class="h">{{t.p_2h}}</view>
+      <view class="p">{{t.p_2p1}}</view>
+    </view>
+
+    <view class="sec">
+      <view class="h">{{t.p_3h}}</view>
+      <view class="p">{{t.p_3p1}}</view>
+      <view class="p">{{t.p_3p2}}</view>
+      <view class="p">{{t.p_3p3}}</view>
+    </view>
+
+    <view class="sec">
+      <view class="h">{{t.p_4h}}</view>
+      <view class="p">{{t.p_4p1}}</view>
+    </view>
+
+    <view class="sec">
+      <view class="h">{{t.p_5h}}</view>
+      <view class="p">{{t.p_5p1}}</view>
+    </view>
+
+    <view class="sec">
+      <view class="h">{{t.p_6h}}</view>
+      <view class="p">{{t.p_6p1}}</view>
+    </view>
+
+    <view class="sec">
+      <view class="h">{{t.p_7h}}</view>
+      <view class="p">{{t.p_7p1}}</view>
+    </view>
+
+    <view class="sec">
+      <view class="h">{{t.p_8h}}</view>
+      <view class="p">{{t.p_8p1}}</view>
+    </view>
+
+    <view class="doc-foot">{{t.p_foot}}</view>
+  </view>
+</view>
