@@ -15,11 +15,46 @@ const T_KEYS = [
 ];
 
 // 康养分支的选项：索引与中文提交值一一对应，界面只换显示语言
-const W_ROLE = { zh: ['本人出行', '替父母预订', '机构组织者'], en: ['Myself', 'For my parents', 'As an organization'] };
-const W_STAY = { zh: ['2-3天短途', '5-7天深度', '15天以上旅居'], en: ['2-3 days', '5-7 days', '15+ days'] };
-const W_CARE = { zh: ['随团医护', '低糖低盐餐', '无障碍大巴', '慢节奏不早起'], en: ['On-trip medic', 'Low-salt meals', 'Accessible coach', 'Slow pace'] };
-const W_COMP = { zh: ['不填', '配偶', '子女', '其他'], en: ['Skip', 'Spouse', 'Children', 'Other'] };
-const W_MOB = { zh: ['不填', '行动自如', '需搀扶', '需轮椅'], en: ['Skip', 'Independent', 'Needs support', 'Wheelchair'] };
+const W_ROLE = {
+    zh: ['本人出行', '替父母预订', '机构组织者'],
+    en: ['Myself', 'For my parents', 'As an organization'],
+    fr: ['Pour moi-même', 'Pour mes parents', 'Pour une organisation'],
+    es: ['Para mí', 'Para mis padres', 'Como organización'],
+    ru: ['Для себя', 'Для родителей', 'Как организация'],
+    ar: ['لنفسي', 'لوالديّ', 'كمنظّمة'],
+};
+const W_STAY = {
+    zh: ['2-3天短途', '5-7天深度', '15天以上旅居'],
+    en: ['2-3 days', '5-7 days', '15+ days'],
+    fr: ['2-3 jours', '5-7 jours', '15 jours et plus'],
+    es: ['2-3 días', '5-7 días', '15 días o más'],
+    ru: ['2-3 дня', '5-7 дней', '15 дней и более'],
+    ar: ['٢-٣ أيام', '٥-٧ أيام', '١٥ يوماً وأكثر'],
+};
+const W_CARE = {
+    zh: ['随团医护', '低糖低盐餐', '无障碍大巴', '慢节奏不早起'],
+    en: ['On-trip medic', 'Low-salt meals', 'Accessible coach', 'Slow pace'],
+    fr: ['Médecin accompagnant', 'Repas peu salés', 'Autocar accessible', 'Rythme tranquille'],
+    es: ['Médico acompañante', 'Comidas bajas en sal', 'Autobús accesible', 'Ritmo tranquilo'],
+    ru: ['Медработник в группе', 'Малосольное питание', 'Доступный автобус', 'Спокойный темп'],
+    ar: ['طبيب مرافق', 'وجبات قليلة الملح', 'حافلة مهيّأة', 'إيقاع هادئ'],
+};
+const W_COMP = {
+    zh: ['不填', '配偶', '子女', '其他'],
+    en: ['Skip', 'Spouse', 'Children', 'Other'],
+    fr: ['Non précisé', 'Conjoint', 'Enfants', 'Autre'],
+    es: ['Sin especificar', 'Cónyuge', 'Hijos', 'Otro'],
+    ru: ['Не указывать', 'Супруг(а)', 'Дети', 'Другое'],
+    ar: ['لا يهم', 'الزوج', 'الأبناء', 'آخر'],
+};
+const W_MOB = {
+    zh: ['不填', '行动自如', '需搀扶', '需轮椅'],
+    en: ['Skip', 'Independent', 'Needs support', 'Wheelchair'],
+    fr: ['Non précisé', 'Autonome', "Besoin d'aide", 'Fauteuil roulant'],
+    es: ['Sin especificar', 'Autónomo', 'Necesita apoyo', 'Silla de ruedas'],
+    ru: ['Не указывать', 'Самостоятельно', 'Нужна поддержка', 'Кресло-коляска'],
+    ar: ['لا يهم', 'يتحرك بحرية', 'يحتاج مساعدة', 'كرسي متحرك'],
+};
 
 function pick(table, lang) {
     return (table[lang] || table.en).slice();
