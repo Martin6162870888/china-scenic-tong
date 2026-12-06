@@ -65,6 +65,7 @@
     <view class="filter-head">{{t.w_sec_transport}}</view>
     <view class="chips">
       <view class="chip {{railMax === 45 ? 'chip-on' : ''}}" data-v="45" bindtap="onRail">{{t.w_rail_45}}</view>
+      <view class="chip {{noCharter ? 'chip-on' : ''}}" bindtap="onCharter">{{t.w_no_charter}}</view>
     </view>
   </view>
 
@@ -102,6 +103,7 @@
         <text class="tag tag-rail" wx:if="{{item.rail}}">{{t.w_rail_short}} {{item.rail}} {{t.wd_min}}</text>
         <text class="tag tag-hosp" wx:if="{{item.hosp}}">{{item.hosp}} min</text>
         <text class="tag tag-stay" wx:if="{{item.longStay}}">7d+</text>
+        <text class="tag tag-flag" wx:for="{{item.flags}}" wx:for-item="fl" wx:key="*this">{{fl}}</text>
         <text class="tag tag-pending" wx:if="{{item.levelPending}}">{{t.wd_level_pending}}</text>
         <text class="tag tag-pending" wx:if="{{item.review}}">{{t.w_pending_n.replace('{n}', item.review)}}</text>
       </view>

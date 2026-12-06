@@ -332,6 +332,7 @@ module.exports = {
   w_sec_transport: "Arriver",
   w_rail_45: "Gare à moins de 45 min",
   w_rail_short: "TGV",
+  w_no_charter: "Sans autocar dédié",
   w_all: "Tout",
   w_clear: "Réinitialiser",
   w_result: "{n} sites",

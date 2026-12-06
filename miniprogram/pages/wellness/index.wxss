@@ -162,6 +162,7 @@
 .tag-hosp { background: rgba(178, 96, 40, .10); color: #A15A24; }
 .tag-stay { background: rgba(58, 96, 160, .10); color: #33588F; }
 .tag-rail { background: rgba(29, 77, 59, .08); color: #1D4D3B; }
+.tag-flag { background: rgba(161, 90, 36, .08); color: #8A5A2B; }
 .tag-pending { background: rgba(161, 90, 36, .08); color: #8A5A2B; }
 
 .card-foot {

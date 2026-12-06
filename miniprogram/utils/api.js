@@ -16,7 +16,7 @@ const DETAIL_FIELDS = [
   'ticket_min', 'ticket_max', 'ticket_note', 'price_min', 'price_max', 'price_basis',
   'lng', 'lat',
   'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name', 'hospital_level',
-  'rail_station', 'rail_minutes', 'airport_name', 'airport_minutes', 'transport_pickup',
+  'rail_station', 'rail_minutes', 'airport_name', 'airport_minutes', 'transport_pickup', 'transport_flags',
   'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic', 'wellness_review',
 ].join(',');
 
@@ -96,7 +96,7 @@ function createLead(payload) {
 // 康养专区：在列表字段上追加适老化字段；老数据字段为空时按「未核实」处理
 const WELLNESS_FIELDS = LIST_FIELDS.split(',').concat([
   'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name', 'hospital_level',
-  'rail_station', 'rail_minutes', 'airport_name', 'airport_minutes', 'transport_pickup',
+  'rail_station', 'rail_minutes', 'airport_name', 'airport_minutes', 'transport_pickup', 'transport_flags',
   'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic',
   'wellness_review',
 ]).join(',');
@@ -144,6 +144,11 @@ function matchWellness(spot, f) {
   }
   if (c.longStay && !spot.long_stay_support) return false;
   // 大交通：高铁站到景区的车程（没有数据视为不满足，宁缺不放进结果）
+  // 「不需包车」：排除必须统一安排用车的，避免客户选了才发现接不进去
+  if (c.noCharter) {
+    const fl = spot.transport_flags || [];
+    if (fl.indexOf('需包车接送') >= 0) return false;
+  }
   if (c.railMax) {
     const rm = Number(spot.rail_minutes || 9999);
     if (rm > Number(c.railMax)) return false;
