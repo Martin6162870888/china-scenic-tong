@@ -15,6 +15,8 @@ const DETAIL_FIELDS = [
   'info_source', 'info_verified_at', 'info_note',
   'ticket_min', 'ticket_max', 'ticket_note', 'price_min', 'price_max', 'price_basis',
   'lng', 'lat',
+  'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name',
+  'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic', 'wellness_review',
 ].join(',');
 
 const PAGE_SIZE = 30;

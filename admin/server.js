@@ -148,8 +148,8 @@ const ROLE_ALIAS = {
 };
 
 const PERMS = {
-  管理员: ['scenic.write', 'scenic.delete', 'import', 'dict', 'audit', 'lead.assign', 'lead.write', 'reveal', 'user.manage', 'feedback.handle'],
-  运营: ['scenic.write', 'import', 'dict', 'audit', 'lead.assign', 'lead.write', 'reveal', 'feedback.handle'],
+  管理员: ['scenic.write', 'scenic.delete', 'import', 'dict', 'audit', 'lead.assign', 'lead.write', 'reveal', 'user.manage', 'feedback.handle', 'wellness.review'],
+  运营: ['scenic.write', 'import', 'dict', 'audit', 'lead.assign', 'lead.write', 'reveal', 'feedback.handle', 'wellness.review'],
   // 顾问只能写自己跟的需求；看全号靠「本人是负责人」这条路，不给全局 reveal 权限
   顾问: ['lead.write'],
 };
@@ -1375,6 +1375,116 @@ const server = http.createServer(async (req, res) => {
     console.error('[api]', pathname, e.message);
     if (!res.headersSent) json(res, 500, { error: e.message || '服务器内部错误' });
   }
+});
+
+
+/* ─────────────────── 康养认证（银发模块 T14） ─────────────────── */
+
+const CLOUD_ENDPOINT = process.env.CLOUD_ENDPOINT || 'https://mp-api.app.workbuddy.host';
+const CLOUD_KEY = process.env.CLOUD_KEY || 'wbpk_pginZrpciCGEaj7IwmxbEq_4y5H5kVFn6pssVM8YDukeheRjHw9ttK3';
+
+// 后台只读云库：认证书与景区康养字段的权威来源在云端（小程序的库），
+// 这里拉一份镜像用于核验；审核结论先落本地，再导出 SQL 由有写权限的一端执行。
+async function cloudRows(table, query) {
+  const u = `${CLOUD_ENDPOINT}/.cloud/database/rest/${table}?${query}`;
+  const res = await fetch(u, {
+    headers: { 'x-wb-webapp-access-key': CLOUD_KEY, accept: 'application/json' },
+  });
+  if (!res.ok) throw new Error(`${table} HTTP ${res.status}`);
+  const data = await res.json();
+  return Array.isArray(data) ? data : (data.rows || data.data || []);
+}
+
+const CLOUD_STATUS = { approved: '已通过', rejected: '已驳回', submitted: '待核验', reviewing: '核验中', draft: '草稿', expired: '已过期' };
+
+route('GET', '/api/wellness/certs', async (ctx) => {
+  const rows = (DB.wellnessCerts || []).slice().sort((a, b) => (a.scenic_id || 0) - (b.scenic_id || 0));
+  json(ctx.res, 200, {
+    rows,
+    total: rows.length,
+    pending_push: rows.filter((r) => r.push_pending).length,
+    approved: rows.filter((r) => r.status === '已通过').length,
+  });
+});
+
+route('POST', '/api/wellness/sync', async (ctx) => {
+  if (!can(ctx.user, 'wellness.review')) return json(ctx.res, 403, { error: '无认证审核权限' });
+  try {
+    // 读视图而不是表：视图只暴露非敏感列，且由属主执行、不受 certs 表 RLS 限制
+    const certs = await cloudRows('wellness_cert_board', 'select=*&order=id.desc&limit=500');
+    const spots = await cloudRows(
+      'scenic_spots',
+      'select=id,name,province,city,wellness_tags,wellness_review,hospital_minutes,hospital_name,accessibility_level,long_stay_support,soft_meal,clinic&is_wellness=eq.true&limit=500',
+    );
+    const byId = {};
+    spots.forEach((s) => { byId[s.id] = s; });
+    const prevList = DB.wellnessCerts || [];
+    DB.wellnessCerts = certs.map((c) => {
+      const s = byId[c.scenic_id] || {};
+      const prev = prevList.find((x) => x.cloud_id === c.id) || {};
+      const localPending = !!prev.push_pending;
+      return Object.assign({}, prev, {
+        cloud_id: c.id,
+        scenic_id: c.scenic_id,
+        name: s.name || prev.name || ('景区 #' + c.scenic_id),
+        region: [s.province, s.city].filter(Boolean).join(' '),
+        cloud_status: c.status,
+        status: localPending ? prev.status : (CLOUD_STATUS[c.status] || c.status),
+        valid_until: c.valid_until || null,
+        evidence: (c.items && c.items.prefill) ? c.items : (prev.evidence || {}),
+        review_items: s.wellness_review || [],
+        tags: s.wellness_tags || [],
+        hospital_minutes: s.hospital_minutes || null,
+        hospital_name: s.hospital_name || '',
+        accessibility_level: s.accessibility_level || '',
+        long_stay_support: !!s.long_stay_support,
+        soft_meal: !!s.soft_meal,
+        clinic: !!s.clinic,
+        push_pending: localPending,
+      });
+    });
+    save(true);
+    logAudit(ctx.user, 'wellness_sync', 'wellness', 0, '康养认证', { count: DB.wellnessCerts.length });
+    json(ctx.res, 200, { count: DB.wellnessCerts.length });
+  } catch (e) {
+    json(ctx.res, 502, { error: '云库读取失败：' + e.message });
+  }
+});
+
+route('POST', '/api/wellness/certs/:id/review', async (ctx) => {
+  if (!can(ctx.user, 'wellness.review')) return json(ctx.res, 403, { error: '无认证审核权限' });
+  const row = (DB.wellnessCerts || []).find((x) => x.cloud_id === Number(ctx.params.id));
+  if (!row) return json(ctx.res, 404, { error: '认证记录不存在，请先同步' });
+  const action = String((ctx.body && ctx.body.action) || '');
+  if (action !== 'approve' && action !== 'reject') return json(ctx.res, 400, { error: 'action 只能是 approve 或 reject' });
+  row.status = action === 'approve' ? '已通过' : '已驳回';
+  row.reject_reason = action === 'reject' ? String((ctx.body && ctx.body.reason) || '').slice(0, 200) : null;
+  row.reviewed_by = ctx.user.name;
+  row.reviewed_at = new Date().toISOString();
+  row.push_pending = true;
+  save(true);
+  logAudit(ctx.user, 'wellness_review', 'wellness', row.cloud_id, row.name, { action, reason: row.reject_reason });
+  json(ctx.res, 200, { row });
+});
+
+// 把本地结论导出成 SQL：由有写权限的一方（云库控制台 / 发布脚本）执行
+route('GET', '/api/wellness/push-sql', async (ctx) => {
+  const rows = (DB.wellnessCerts || []).filter((r) => r.push_pending);
+  const lines = ['-- 康养认证审核结论（由运营后台导出）', '-- 执行端：云数据库管理员角色'];
+  rows.forEach((r) => {
+    if (r.status === '已通过') {
+      lines.push(
+        `UPDATE wellness_certs SET status='approved', reviewer='${r.reviewed_by || ''}', reviewed_at=now(), valid_until=(now() + interval '12 months')::date WHERE id=${r.cloud_id};`,
+        `UPDATE scenic_spots SET is_wellness=true, wellness_cert_until=(now() + interval '12 months')::date WHERE id=${r.scenic_id};`,
+      );
+    } else {
+      lines.push(
+        `UPDATE wellness_certs SET status='rejected', reviewer='${r.reviewed_by || ''}', reviewed_at=now(), reject_reason='${String(r.reject_reason || '').replace(/'/g, "''")}' WHERE id=${r.cloud_id};`,
+        `UPDATE scenic_spots SET is_wellness=false WHERE id=${r.scenic_id};`,
+      );
+    }
+  });
+  json(ctx.res, 200, { count: rows.length, sql: lines.join('\n') });
 });
 
 server.listen(PORT, HOST, () => {

@@ -204,3 +204,5 @@
 - 回滚：`UPDATE scenic_spots SET is_wellness=false WHERE id IN (...12 个)`
 
 > 2026-12-06 补：云端新增 `scenic_spots.wellness_review text[]`，存「待核实项」清单（无障碍动线 / 软食餐标 / 医务室 / 紧急联系人 / 到院车程 / 长住配套）。前端卡片据此显示「N 项待核实」标记，运营核完一项删一项，数组清空即视为全核。
+
+> 2026-12-06 补（T14 落地口径）：后台没有云库写权限（只有 publishable key），因此认证核验做成**只读同步 + 本地结论 + 导出 SQL**：后台读云端的 `wellness_cert_board` 视图（只暴露非敏感列），通过/驳回结论先落本地 `store.json` 并标 `push_pending`，再导出 UPDATE 语句由有写权限的一端执行，最后「同步云库」刷新状态。后续若接入服务端令牌，可把这一步改成直写。

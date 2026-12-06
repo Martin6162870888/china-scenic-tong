@@ -10,6 +10,7 @@ import feedback from './views/feedback.js';
 import audit from './views/audit.js';
 import members from './views/members.js';
 import settings from './views/settings.js';
+import wellness from './views/wellness.js';
 
 const ROUTES = {
   dashboard: { title: '工作台', group: '概览', icon: 'grid', view: dashboard, crumb: ['概览', '工作台'] },
@@ -18,6 +19,7 @@ const ROUTES = {
   import: { title: '批量导入', group: '景区运营', icon: 'upload', view: imports, crumb: ['景区库', '批量导入'] },
   fill: { title: '补录工作台', group: '景区运营', icon: 'edit', view: fill, crumb: ['景区库', '补录工作台'] },
   dict: { title: '品类字典', group: '景区运营', icon: 'tag', view: dictView, crumb: ['景区库', '品类字典'] },
+  wellness: { title: '康养认证', group: '景区运营', icon: 'shield', view: wellness, crumb: ['景区运营', '康养认证'] },
   leads: { title: '需求池', group: '需求承接', icon: 'inbox', view: leads, crumb: ['需求管理', '需求池'] },
   feedback: { title: '反馈中心', group: '客户声音', icon: 'chat', view: feedback, crumb: ['反馈中心'] },
   audit: { title: '操作日志', group: '系统', icon: 'clock', view: audit, crumb: ['系统设置', '操作日志'] },

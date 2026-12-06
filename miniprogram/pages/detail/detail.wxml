@@ -27,6 +27,24 @@
       <view class="caps-tip">{{t.d_cap_tip}}</view>
     </view>
 
+    <!-- 适老与康养（仅认证景区） -->
+    <view class="card well-card" wx:if="{{wellness}}">
+      <view class="card-title">{{t.wd_title}}</view>
+
+      <view class="wrap-tags" wx:if="{{wellness.tags.length}}">
+        <text class="tag tag-well" wx:for="{{wellness.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+
+      <view class="kv" wx:for="{{wellness.rows}}" wx:key="k">
+        <view class="kv-k">{{item.k}}</view>
+        <view class="kv-v {{item.pend ? 'well-pend' : ''}}">{{item.v}}</view>
+      </view>
+
+      <view class="well-note" wx:if="{{wellness.pendingCount > 0}}">{{wellness.note}}</view>
+
+      <view class="well-cta" bindtap="onAskWellness">{{wellness.ask}} ›</view>
+    </view>
+
     <!-- 关键信息 -->
     <view class="card">
       <view class="card-title">{{t.d_info_title}}</view>

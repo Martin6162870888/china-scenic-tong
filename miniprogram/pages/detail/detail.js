@@ -167,6 +167,7 @@ Page({
                     navAddr: s.address || '',
                     sourceText: source ? i18n.t('d_source', { s: source }) : '',
                     infoNote: s.info_note || '',
+                    wellness: buildWellness(s),
                     viewState: 'ready',
                 });
                 wx.setNavigationBarTitle({ title: s.name });
@@ -174,6 +175,14 @@ Page({
             .catch((e) => {
                 this.setData({ viewState: 'error', errorMsg: friendly(e) });
             });
+    },
+
+    onAskWellness() {
+        const s = this.data.spot || {};
+        wx.navigateTo({
+            url: '/pages/form/form?mode=wellness&spotId=' + (this.data.id || '') +
+                '&spotName=' + encodeURIComponent(s.name || ''),
+        });
     },
 
     onNav() {
@@ -218,9 +227,75 @@ Page({
     },
 });
 
-function friendly(e) {
-    if (!e) return i18n.t('err_load');
+function friendly(e) {    if (!e) return i18n.t('err_load');
     if (e.code === '42P01') return i18n.t('err_table');
     if (e.code === '42501') return i18n.t('err_perm');
     return e.message || i18n.t('net_bad');
+}
+
+/* ---------- 康养信息卡（仅认证景区展示） ---------- */
+const TAG_KEY = {
+    '候鸟避暑': 'w_tag_summer', '冬季避寒': 'w_tag_winter', '温泉疗养': 'w_tag_spa',
+    '禅修太极': 'w_tag_zen', '森林氧吧': 'w_tag_forest',
+};
+const ACC_KEY = {
+    '全程平缓无台阶': 'w_acc_full', '核心区无障碍': 'w_acc_core', '部分需步行': 'w_acc_partial',
+};
+
+// 缺值分两种：已列进待核清单 → 显示「待核实」；根本没采集 → 直接不显示该行
+function buildWellness(s) {
+    if (!s || !s.is_wellness) return null;
+    const review = s.wellness_review || [];
+    const has = (x) => review.indexOf(x) >= 0;
+    const unknown = i18n.t('wd_unknown');
+
+    const rows = [
+        {
+            k: i18n.t('wd_hospital'),
+            v: s.hospital_minutes
+                ? (s.hospital_minutes + ' ' + i18n.t('wd_min') + (s.hospital_name ? ' · ' + s.hospital_name : ''))
+                : (has('到院车程') ? unknown : ''),
+            pend: !s.hospital_minutes,
+        },
+        {
+            k: i18n.t('wd_access'),
+            v: s.accessibility_level
+                ? (ACC_KEY[s.accessibility_level] ? i18n.t(ACC_KEY[s.accessibility_level]) : s.accessibility_level)
+                : (has('无障碍动线') ? unknown : ''),
+            pend: !s.accessibility_level,
+        },
+        {
+            k: i18n.t('wd_stay'),
+            v: s.long_stay_support ? i18n.t('wd_yes') : (has('长住配套') ? unknown : i18n.t('wd_no')),
+            pend: !s.long_stay_support && has('长住配套'),
+        },
+        {
+            k: i18n.t('wd_soft'),
+            v: s.soft_meal ? i18n.t('wd_yes') : (has('软食餐标') ? unknown : i18n.t('wd_no')),
+            pend: !s.soft_meal,
+        },
+        {
+            k: i18n.t('wd_clinic'),
+            v: s.clinic ? i18n.t('wd_yes') : (has('医务室') ? unknown : i18n.t('wd_no')),
+            pend: !s.clinic,
+        },
+        {
+            k: i18n.t('wd_emerg'),
+            v: has('紧急联系人') ? unknown : i18n.t('wd_no'),
+            pend: has('紧急联系人'),
+        },
+    ].filter(function (x) { return x.v; });
+
+    const tags = (s.wellness_tags || []).map(function (t) {
+        return TAG_KEY[t] ? i18n.t(TAG_KEY[t]) : t;
+    });
+
+    return {
+        tags: tags,
+        rows: rows,
+        pendingCount: rows.filter(function (x) { return x.pend; }).length,
+        note: i18n.t('wd_pending_note'),
+        ask: i18n.t('wd_ask'),
+        monthly: s.monthly_price || 0,
+    };
 }
