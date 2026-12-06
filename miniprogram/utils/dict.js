@@ -2,15 +2,18 @@
 // 边界说明：这里只覆盖「界面骨架文案」（导航、按钮、表单标签、提示语、流程说明）。
 // 业务数据（景区名称、景区简介、标签）来自数据库，保持中文原名，由顾问在方案中翻译。
 
+// 先上联合国六种工作语言（中、英、法、俄、西、阿）；印尼语与蒙古语暂时不上，
+// 词典对象仍保留在文件里，恢复时只需把它们加回 LANGS 与 DICT 即可。
 const LANGS = [
   { v: 'zh', label: '中文', short: '中', rtl: false },
   { v: 'en', label: 'English', short: 'EN', rtl: false },
+  { v: 'fr', label: 'Français', short: 'FR', rtl: false },
   { v: 'es', label: 'Español', short: 'ES', rtl: false },
   { v: 'ru', label: 'Русский', short: 'RU', rtl: false },
   { v: 'ar', label: 'العربية', short: 'AR', rtl: true },
-  { v: 'id', label: 'Bahasa Indonesia', short: 'ID', rtl: false },
-  { v: 'mn', label: 'Монгол', short: 'MN', rtl: false },
 ];
+
+const fr = require('./dict.fr.js');
 
 const zh = {
   brand: 'China景区游玩通',
@@ -1568,6 +1571,6 @@ Object.assign(en, {
   w_debug_on: 'Debug mode: showing all spots',
 });
 
-const DICT = { zh, en, es, ru, ar, id, mn };
+const DICT = { zh, en, fr, es, ru, ar };
 
 module.exports = { LANGS, DICT };

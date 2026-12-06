@@ -115,6 +115,12 @@ const ENUM = {
         type: ['Team building', 'Annual meeting', 'Product launch', 'Client appreciation', 'Workshop / salon', 'Content shoot', 'Family day', 'Study tour / party building', 'Other'],
         day: ['1 day (day trip)', '2 days, 1 night', '3 days, 2 nights', '4 days or more'],
     },
+    fr: {
+        people: ["Jusqu'à 10", '10-30', '30-50', '50-100', '100-200', '200-500', 'Plus de 500'],
+        budget: ['Moins de 300 ¥', '300-600 ¥', '600-1 000 ¥', '1 000-2 000 ¥', 'Plus de 2 000 ¥', 'Pas encore décidé'],
+        type: ['Team building', 'Réunion annuelle', 'Lancement produit', 'Journée clients', 'Séminaire / atelier', 'Tournage de contenus', 'Journée famille', "Voyage d'étude", 'Autre'],
+        day: ['1 jour (aller-retour)', '2 jours, 1 nuit', '3 jours, 2 nuits', '4 jours et plus'],
+    },
     es: {
         people: ['Hasta 10', '10-30', '30-50', '50-100', '100-200', '200-500', 'Más de 500'],
         budget: ['Menos de ¥300', '¥300-600', '¥600-1.000', '¥1.000-2.000', 'Más de ¥2.000', 'Aún no decidido'],
