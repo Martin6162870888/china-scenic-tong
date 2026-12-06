@@ -117,6 +117,7 @@ Page({
                 const practicalRaw = [
                     { k: i18n.t('d_rail'), v: railV },
                     { k: i18n.t('d_airport'), v: airV },
+                    { k: i18n.t('d_pickup'), v: s.transport_pickup || '' },
                     { k: i18n.t('d_addr'), v: s.address },
                     { k: i18n.t('d_time'), v: s.open_time },
                     { k: i18n.t('d_transport'), v: s.transport },
@@ -253,6 +254,17 @@ const ACC_KEY = {
 };
 
 // 缺值分两种：已列进待核清单 → 显示「待核实」；根本没采集 → 直接不显示该行
+const LEVEL_OK = ['三级甲等', '三级', '二级甲等', '二级'];
+
+// 把「几分钟 + 什么等级」翻成客户能直接用的判断，不显示档位代号
+function reachText(minutes, level) {
+    if (!minutes) return '';
+    if (LEVEL_OK.indexOf(String(level || '')) < 0) return i18n.t('wd_level_pending');
+    if (minutes <= 15) return i18n.t('wd_reach_15');
+    if (minutes <= 30) return i18n.t('wd_reach_30');
+    return i18n.t('wd_reach_far', { n: minutes });
+}
+
 function buildWellness(s) {
     if (!s || !s.is_wellness) return null;
     const review = s.wellness_review || [];
@@ -268,6 +280,11 @@ function buildWellness(s) {
                    (s.hospital_level ? ' · ' + s.hospital_level : ' · ' + i18n.t('wd_level_pending')))
                 : (has('到院车程') ? unknown : ''),
             // 有分钟数但没有等级 → E 档：照样显示距离，但标「等级待核实」
+            pend: !s.hospital_minutes || !s.hospital_level,
+        },
+        {
+            k: i18n.t('wd_reach'),
+            v: reachText(s.hospital_minutes, s.hospital_level),
             pend: !s.hospital_minutes || !s.hospital_level,
         },
         {
