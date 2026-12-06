@@ -501,3 +501,35 @@
     padding: 6rpx 10rpx;
     letter-spacing: 0.5rpx;
 }
+
+/* ---------- 银发康养入口 ---------- */
+.we-entry {
+    display: flex;
+    align-items: center;
+    margin: 8rpx 24rpx 0;
+    padding: 26rpx 30rpx;
+    border-radius: 24rpx;
+    background: linear-gradient(135deg, #1D4D3B 0%, #2B5947 100%);
+}
+
+.we-entry-main { flex: 1; }
+
+.we-entry-title {
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #F6F4EE;
+}
+
+.we-entry-sub {
+    margin-top: 6rpx;
+    font-size: 24rpx;
+    line-height: 1.45;
+    color: rgba(246, 244, 238, .86);
+}
+
+.we-entry-go {
+    margin-left: 16rpx;
+    font-size: 26rpx;
+    color: #F6F4EE;
+    white-space: nowrap;
+}

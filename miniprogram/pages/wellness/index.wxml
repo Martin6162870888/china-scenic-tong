@@ -93,6 +93,7 @@
         <text class="tag tag-acc" wx:if="{{item.acc}}">{{item.acc}}</text>
         <text class="tag tag-hosp" wx:if="{{item.hosp}}">{{item.hosp}} min</text>
         <text class="tag tag-stay" wx:if="{{item.longStay}}">7d+</text>
+        <text class="tag tag-pending" wx:if="{{item.review}}">{{t.w_pending_n.replace('{n}', item.review)}}</text>
       </view>
 
       <view class="card-foot">

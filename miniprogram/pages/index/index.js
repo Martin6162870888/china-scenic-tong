@@ -56,6 +56,7 @@ const T_KEYS = [
     'i_cluster', 'i_unit_spot', 'i_why',
     'i_fb_t', 'i_fb_d', 'i_fb_go', 'i_foot',
     'err_name', 'err_phone', 'err_phone_intl', 'err_city', 'err_submit',
+    'w_nav', 'w_lead', 'w_entry_go',
 ];
 
 function todayStr() {
@@ -350,6 +351,11 @@ Page({
 
     onDetail() {
         wx.navigateTo({ url: '/pages/form/form' });
+    },
+
+    // 银发康养专区入口
+    onWellness() {
+        wx.navigateTo({ url: '/pages/wellness/index' });
     },
 
     onPickCluster(e) {

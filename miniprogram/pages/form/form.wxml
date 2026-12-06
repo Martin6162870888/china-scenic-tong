@@ -93,6 +93,66 @@
     </view>
   </view>
 
+  <!-- 康养补充（仅 mode=wellness 显示） -->
+  <view class="card" wx:if="{{mode === 'wellness'}}">
+    <view class="card-title">{{t.wf_title}}</view>
+
+    <picker mode="selector" range="{{roles}}" value="{{roleIdx}}" data-key="roleIdx" bindchange="onPick">
+      <view class="row">
+        <view class="row-k">{{t.wf_role}}</view>
+        <view class="row-v">{{roles[roleIdx]}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{stays}}" value="{{stayIdx}}" data-key="stayIdx" bindchange="onPick">
+      <view class="row">
+        <view class="row-k">{{t.wf_stay}}</view>
+        <view class="row-v">{{stays[stayIdx]}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+
+    <view class="row row-col">
+      <view class="row-k">{{t.wf_care}}</view>
+      <checkbox-group class="care-group" bindchange="onCare">
+        <label class="care" wx:for="{{cares}}" wx:key="*this">
+          <checkbox value="{{index}}" checked="{{careOn.indexOf(index) >= 0}}" color="#1F4D3D" />
+          <text class="care-t">{{item}}</text>
+        </label>
+      </checkbox-group>
+    </view>
+
+    <picker mode="selector" range="{{comps}}" value="{{compIdx}}" data-key="compIdx" bindchange="onPick">
+      <view class="row">
+        <view class="row-k">{{t.wf_comp}}</view>
+        <view class="row-v">{{comps[compIdx]}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{mobs}}" value="{{mobIdx}}" data-key="mobIdx" bindchange="onPick">
+      <view class="row">
+        <view class="row-k">{{t.wf_mobility}}</view>
+        <view class="row-v">{{mobs[mobIdx]}}</view>
+        <view class="row-arrow">›</view>
+      </view>
+    </picker>
+
+    <view class="health">
+      <view class="health-k">{{t.wf_health}}</view>
+      <textarea
+        class="health-box"
+        value="{{healthNotes}}"
+        maxlength="200"
+        placeholder="{{t.wf_health_ph}}"
+        placeholder-class="ph"
+        bindinput="onHealth"
+      />
+      <view class="health-note">{{t.wf_health_note}}</view>
+    </view>
+  </view>
+
   <!-- 联系方式 -->
   <view class="card">
     <view class="card-title">{{t.f_card3}}</view>

@@ -94,6 +94,7 @@ function createLead(payload) {
 const WELLNESS_FIELDS = LIST_FIELDS.split(',').concat([
   'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name',
   'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic',
+  'wellness_review',
 ]).join(',');
 
 // 康养景区列表：只取已认证行，标签/无障碍/车程/长住在客户端筛（数据量 1k 级，够用）

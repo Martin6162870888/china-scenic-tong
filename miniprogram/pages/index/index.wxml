@@ -119,6 +119,15 @@
   </block>
   <view class="more-btn" bindtap="onAll" wx:if="{{hot.length}}">{{t.i_all}}</view>
 
+  <!-- 银发康养专区入口 -->
+  <view class="we-entry" bindtap="onWellness">
+    <view class="we-entry-main">
+      <view class="we-entry-title">{{t.w_nav}}</view>
+      <view class="we-entry-sub">{{t.w_lead}}</view>
+    </view>
+    <view class="we-entry-go">{{t.w_entry_go}} ›</view>
+  </view>
+
   <!-- 按区域找 -->
   <view class="sec-center">
     <view class="sec-center-title">{{t.i_cluster}}</view>

@@ -5,7 +5,7 @@ const T_KEYS = [
     'w_nav', 'w_lead', 'w_tab_family', 'w_tab_group',
     'w_sec_scene', 'w_sec_access', 'w_sec_hospital', 'w_sec_stay',
     'w_all', 'w_clear', 'w_result', 'w_fit', 'w_price', 'w_call', 'w_detail',
-    'w_empty', 'w_empty_cta', 'w_loading', 'w_more', 'w_no_more', 'w_note', 'w_debug_on',
+    'w_empty', 'w_empty_cta', 'w_loading', 'w_more', 'w_no_more', 'w_note', 'w_debug_on', 'w_pending',
     'retry',
 ];
 
@@ -183,6 +183,7 @@ Page({
             hosp: s.hospital_minutes ? String(s.hospital_minutes) : '',
             hospName: s.hospital_name || '',
             longStay: !!s.long_stay_support,
+            review: (s.wellness_review || []).length,
             fit: min || max ? { a: min, b: max } : null,
             price: Number(s.price_from || 0),
         };

@@ -10,7 +10,20 @@ const T_KEYS = [
     'f_name', 'f_name_ph', 'f_phone', 'f_phone_ph', 'f_phone_intl', 'f_phone_intl_ph',
     'f_note_ph', 'f_agree', 'f_agree_link', 'f_agree_post', 'f_submit', 'f_submitting', 'f_foot',
     'err_people', 'err_people_max', 'err_cname', 'err_phone_bad', 'err_agree',
+    'wf_title', 'wf_role', 'wf_stay', 'wf_care', 'wf_comp', 'wf_mobility',
+    'wf_health', 'wf_health_ph', 'wf_health_note',
 ];
+
+// 康养分支的选项：索引与中文提交值一一对应，界面只换显示语言
+const W_ROLE = { zh: ['本人出行', '替父母预订', '机构组织者'], en: ['Myself', 'For my parents', 'As an organization'] };
+const W_STAY = { zh: ['2-3天短途', '5-7天深度', '15天以上旅居'], en: ['2-3 days', '5-7 days', '15+ days'] };
+const W_CARE = { zh: ['随团医护', '低糖低盐餐', '无障碍大巴', '慢节奏不早起'], en: ['On-trip medic', 'Low-salt meals', 'Accessible coach', 'Slow pace'] };
+const W_COMP = { zh: ['不填', '配偶', '子女', '其他'], en: ['Skip', 'Spouse', 'Children', 'Other'] };
+const W_MOB = { zh: ['不填', '行动自如', '需搀扶', '需轮椅'], en: ['Skip', 'Independent', 'Needs support', 'Wheelchair'] };
+
+function pick(table, lang) {
+    return (table[lang] || table.en).slice();
+}
 
 Page({
 
@@ -57,11 +70,26 @@ Page({
         preSpotId: 0,
         preSpotName: '',
 
+        // 康养分支（mode=wellness 才显示）
+        mode: '',
+        roles: [],
+        roleIdx: 0,
+        stays: [],
+        stayIdx: 0,
+        cares: [],
+        careOn: [],
+        comps: [],
+        compIdx: 0,
+        mobs: [],
+        mobIdx: 0,
+        healthNotes: '',
+
         submitting: false,
         errMsg: '',
     },
 
     onLoad(query) {
+        if (query && query.mode === 'wellness') this.setData({ mode: 'wellness' });
         if (query.spotId) {
             this.setData({
                 preSpotId: Number(query.spotId) || 0,
@@ -88,6 +116,7 @@ Page({
 
     applyLang() {
         const isZh = i18n.getLang() === 'zh';
+        const lang = i18n.getLang();
         this.setData({
             t: i18n.page(T_KEYS),
             rtl: i18n.isRTL(),
@@ -100,6 +129,11 @@ Page({
             phonePh: isZh ? i18n.t('f_phone_ph') : i18n.t('f_phone_intl_ph'),
             phoneLabel: isZh ? i18n.t('f_phone') : i18n.t('f_phone_intl'),
             peopleMin: isZh ? 5 : 1,
+            roles: pick(W_ROLE, lang),
+            stays: pick(W_STAY, lang),
+            cares: pick(W_CARE, lang),
+            comps: pick(W_COMP, lang),
+            mobs: pick(W_MOB, lang),
         });
         wx.setNavigationBarTitle({ title: i18n.t('f_submit') });
     },
@@ -123,6 +157,15 @@ Page({
         const patch = {};
         patch[key] = !!e.detail.value;
         this.setData(patch);
+    },
+
+    onCare(e) {
+        const v = (e.detail.value || []).map((x) => Number(x));
+        this.setData({ careOn: v });
+    },
+
+    onHealth(e) {
+        this.setData({ healthNotes: e.detail.value || '' });
     },
 
     onClearSpot() {
@@ -191,6 +234,18 @@ Page({
             note: this.data.note.trim() || null,
         };
 
+        if (this.data.mode === 'wellness') {
+            payload.demand_category = '银发康养定制';
+            payload.customer_role = W_ROLE.zh[this.data.roleIdx] || '';
+            payload.stay_duration = W_STAY.zh[this.data.stayIdx] || '';
+            payload.special_care = this.data.careOn.map((i) => W_CARE.zh[i]).filter(Boolean);
+            payload.companion_type = this.data.compIdx ? W_COMP.zh[this.data.compIdx] : null;
+            payload.mobility = this.data.mobIdx ? W_MOB.zh[this.data.mobIdx] : null;
+            payload.health_notes = (this.data.healthNotes || '').trim() || null;
+        } else {
+            payload.demand_category = '常规 B 端团建';
+        }
+
         api.createLead(payload)
             .then(() => {
                 const phone = this.data.contactPhone.trim();
@@ -226,14 +281,16 @@ Page({
     validate() {
         const t = this.data.t;
         const isZh = i18n.getLang() === 'zh';
+        const phone = this.data.contactPhone.trim();
+        const phoneOk = isZh ? /^1[3-9]\d{9}$/.test(phone) : /^[+\d][\d\s\-()]{5,23}$/.test(phone);
+        if (!phoneOk) return t.err_phone_bad;
+        // 康养分支走极简留资：只保留手机号，其余由顾问电话补齐（PRD FR-05 / AC-01）
+        if (this.data.mode === 'wellness') return '';
         const min = this.data.peopleMin;
         const people = Number(this.data.peopleCount);
         if (!people || people < min) return t.err_people;
         if (people > 5000) return t.err_people_max;
         if (!this.data.contactName.trim()) return t.err_cname;
-        const phone = this.data.contactPhone.trim();
-        const phoneOk = isZh ? /^1[3-9]\d{9}$/.test(phone) : /^[+\d][\d\s\-()]{5,23}$/.test(phone);
-        if (!phoneOk) return t.err_phone_bad;
         return '';
     },
 });
