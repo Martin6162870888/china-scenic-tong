@@ -463,6 +463,9 @@ function analytics() {
 /* ─────────────────────────── 路由 ─────────────────────────── */
 
 const routes = [];
+// 无需登录即可访问的接口（小程序侧调用）
+const OPEN_PATHS = new Set(['/api/auth/login', '/api/content/check', '/api/content/status']);
+
 function route(method, pattern, handler, perm) {
   routes.push({ method, pattern, handler, perm });
 }
@@ -1367,7 +1370,7 @@ const server = http.createServer(async (req, res) => {
       if (!params) continue;
       if (r.perm && !can(ctx.user, r.perm)) return json(res, 403, { error: '无权限' });
       ctx.params = params;
-      if (!ctx.user && pathname !== '/api/auth/login') return json(res, 401, { error: '未登录或会话已过期' });
+      if (!ctx.user && !OPEN_PATHS.has(pathname)) return json(res, 401, { error: '未登录或会话已过期' });
       return await r.handler(ctx);
     }
     json(res, 404, { error: '接口不存在' });
@@ -1485,6 +1488,35 @@ route('GET', '/api/wellness/push-sql', async (ctx) => {
     }
   });
   json(ctx.res, 200, { count: rows.length, sql: lines.join('\n') });
+});
+
+
+/* ─────────────────── 内容安全代理（小程序调用，无需登录） ─────────────────── */
+
+const contentCheck = require('./contentcheck');
+
+// 简易 IP 限流：每 IP 每分钟 30 次，够用且不引入依赖
+const RL = new Map();
+function allowIp(ip) {
+  const now = Date.now();
+  const win = Math.floor(now / 60000);
+  const key = ip + '|' + win;
+  const n = (RL.get(key) || 0) + 1;
+  RL.set(key, n);
+  if (RL.size > 5000) RL.clear();
+  return n <= 30;
+}
+
+route('POST', '/api/content/check', async (ctx) => {
+  const ip = (ctx.req.headers['x-forwarded-for'] || ctx.req.socket.remoteAddress || '').split(',')[0].trim();
+  if (!allowIp(ip)) return json(ctx.res, 429, { ok: true, status: 'skipped', error: '请求过于频繁' });
+  const content = String((ctx.body && ctx.body.content) || '').slice(0, 2500);
+  const r = await contentCheck.checkText(content, String((ctx.body && ctx.body.openid) || ''));
+  json(ctx.res, 200, Object.assign({ configured: contentCheck.configured() }, r));
+});
+
+route('GET', '/api/content/status', async (ctx) => {
+  json(ctx.res, 200, { configured: contentCheck.configured(), need: ['WX_APPID', 'WX_SECRET'] });
 });
 
 server.listen(PORT, HOST, () => {

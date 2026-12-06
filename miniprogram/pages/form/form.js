@@ -1,5 +1,5 @@
 const api = require('../../utils/api');
-const guard = require('../../utils/textguard');
+const safeguard = require('../../utils/safeguard');
 const i18n = require('../../utils/i18n');
 
 const T_KEYS = [
@@ -235,13 +235,15 @@ Page({
         }
     },
 
-    doSubmit() {
-        const g = guard.check(this.data.note || '');
+    async doSubmit() {
+        // 本地规则 + 微信内容安全（若后台代理已配置）：任一判风险即拦截
+        const g = await safeguard.checkAll([this.data.note || '', this.data.healthNotes || '']);
         if (!g.ok) {
             this.setData({ errMsg: g.reason });
             wx.showToast({ title: g.reason, icon: 'none' });
             return;
         }
+        this._checkStatus = g.status;
 
         this.setData({ submitting: true, errMsg: '' });
 
@@ -267,6 +269,7 @@ Page({
             need_bus: this.data.needBus,
             need_coach: this.data.needCoach,
             note: this.data.note.trim() || null,
+            content_check: this._checkStatus || 'local',
         };
 
         if (this.data.mode === 'wellness') {

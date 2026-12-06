@@ -1,5 +1,5 @@
 const { cloud, unwrap } = require('../../utils/cloud');
-const guard = require('../../utils/textguard');
+const safeguard = require('../../utils/safeguard');
 const i18n = require('../../utils/i18n');
 
 const KIND_KEYS = ['info', 'ux', 'price', 'feature', 'service', 'other'];
@@ -98,7 +98,7 @@ Page({
         this.setData({ scenicId: 0, scenicName: '' });
     },
 
-    submit() {
+    async submit() {
         if (this.data.submitting) return;
         const t = this.data.t;
         const content = (this.data.content || '').trim();
@@ -107,7 +107,7 @@ Page({
             return;
         }
 
-        const g = guard.check(content);
+        const g = await safeguard.checkAll([content]);
         if (!g.ok) {
             wx.showToast({ title: g.reason, icon: 'none' });
             return;
@@ -129,6 +129,7 @@ Page({
             scenic_id: this.data.scenicId || null,
             scenic_name: this.data.scenicName || null,
             page_from: this.data.scenicId ? 'detail' : 'feedback',
+            content_check: g.status || 'local',
         };
 
         this.setData({ submitting: true, errMsg: '' });
