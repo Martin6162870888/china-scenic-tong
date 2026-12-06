@@ -1,0 +1,111 @@
+{
+  "version": "2.0",
+  "updated": "2026-12-06",
+  "note": "银发康养模块枚举单一来源。提交给后端一律用 zh 原文；key 仅用于多语种显示映射，与 miniprogram/utils/dict.js 的 key 保持同名。",
+  "fields": {
+    "demand_category": {
+      "label": "需求大类",
+      "multi": false,
+      "values": [
+        { "zh": "常规 B 端团建", "key": "b2b" },
+        { "zh": "银发康养定制", "key": "wellness" }
+      ]
+    },
+    "customer_role": {
+      "label": "下单人身份",
+      "multi": false,
+      "values": [
+        { "zh": "本人出行", "key": "self" },
+        { "zh": "替父母预订", "key": "parent" },
+        { "zh": "机构组织者", "key": "org" }
+      ]
+    },
+    "stay_duration": {
+      "label": "出行周期",
+      "multi": false,
+      "values": [
+        { "zh": "2-3天短途", "key": "short" },
+        { "zh": "5-7天深度", "key": "deep" },
+        { "zh": "15天以上旅居", "key": "long" }
+      ]
+    },
+    "special_care": {
+      "label": "特殊保障项",
+      "multi": true,
+      "values": [
+        { "zh": "随团医护", "key": "medic" },
+        { "zh": "低糖低盐餐", "key": "diet" },
+        { "zh": "无障碍大巴", "key": "bus" },
+        { "zh": "慢节奏不早起", "key": "slow" }
+      ]
+    },
+    "wellness_tags": {
+      "label": "康养场景",
+      "multi": true,
+      "values": [
+        { "zh": "候鸟避暑", "key": "summer" },
+        { "zh": "冬季避寒", "key": "winter" },
+        { "zh": "温泉疗养", "key": "spa" },
+        { "zh": "禅修太极", "key": "zen" },
+        { "zh": "森林氧吧", "key": "forest" }
+      ]
+    },
+    "accessibility_level": {
+      "label": "无障碍友好度",
+      "multi": false,
+      "values": [
+        { "zh": "全程平缓无台阶", "key": "full" },
+        { "zh": "核心区无障碍", "key": "core" },
+        { "zh": "部分需步行", "key": "partial" }
+      ]
+    },
+    "mobility": {
+      "label": "行动能力（选填）",
+      "multi": false,
+      "values": [
+        { "zh": "行动自如", "key": "free" },
+        { "zh": "需搀扶", "key": "assist" },
+        { "zh": "需轮椅", "key": "wheelchair" }
+      ]
+    },
+    "companion_type": {
+      "label": "同行家属",
+      "multi": false,
+      "values": [
+        { "zh": "无人陪同", "key": "alone" },
+        { "zh": "配偶", "key": "spouse" },
+        { "zh": "子女", "key": "child" },
+        { "zh": "其他", "key": "other" }
+      ]
+    },
+    "invoice_type": {
+      "label": "开票类型（团体单）",
+      "multi": false,
+      "values": [
+        { "zh": "普通发票", "key": "normal" },
+        { "zh": "增值税专用发票", "key": "special" }
+      ]
+    },
+    "cert_status": {
+      "label": "认证状态",
+      "multi": false,
+      "values": [
+        { "zh": "草稿", "key": "draft" },
+        { "zh": "已提报", "key": "submitted" },
+        { "zh": "审核中", "key": "reviewing" },
+        { "zh": "已通过", "key": "approved" },
+        { "zh": "已驳回", "key": "rejected" },
+        { "zh": "已过期", "key": "expired" }
+      ]
+    },
+    "route_status": {
+      "label": "线路状态",
+      "multi": false,
+      "values": [
+        { "zh": "草稿", "key": "draft" },
+        { "zh": "已上架", "key": "online" },
+        { "zh": "已下架", "key": "offline" }
+      ]
+    }
+  }
+}
