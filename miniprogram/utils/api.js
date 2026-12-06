@@ -90,6 +90,49 @@ function createLead(payload) {
     .then(unwrap);
 }
 
+// 康养专区：在列表字段上追加适老化字段；老数据字段为空时按「未核实」处理
+const WELLNESS_FIELDS = LIST_FIELDS.split(',').concat([
+  'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name',
+  'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic',
+]).join(',');
+
+// 康养景区列表：只取已认证行，标签/无障碍/车程/长住在客户端筛（数据量 1k 级，够用）
+function fetchWellnessSpots(filter) {
+  const f = filter || {};
+  const limit = f.limit || PAGE_SIZE;
+  const offset = f.offset || 0;
+
+  let q = cloud.database.from('scenic_spots').select(WELLNESS_FIELDS);
+  q = q.eq('is_wellness', true);
+  if (f.cluster) q = q.eq('cluster', f.cluster);
+
+  return q
+    .order('sort_weight', { ascending: false })
+    .order('id', { ascending: true })
+    .range(offset, offset + limit - 1)
+    .then((res) => {
+      const rows = unwrap(res) || [];
+      return { rows: rows, hasMore: rows.length >= limit };
+    });
+}
+
+// 按当前筛选条件过滤一行；条件为空表示不筛
+function matchWellness(spot, f) {
+  const c = f || {};
+  if (c.tags && c.tags.length) {
+    const own = spot.wellness_tags || [];
+    let hit = false;
+    for (let i = 0; i < c.tags.length; i++) {
+      if (own.indexOf(c.tags[i]) >= 0) { hit = true; break; }
+    }
+    if (!hit) return false;
+  }
+  if (c.access && spot.accessibility_level !== c.access) return false;
+  if (c.hospital && Number(spot.hospital_minutes || 9999) > Number(c.hospital)) return false;
+  if (c.longStay && !spot.long_stay_support) return false;
+  return true;
+}
+
 // 按人数区间粗筛：前端用，避免把明显接不住的景区推给用户
 function fitLabel(spot) {
   if (!spot) return '';
@@ -107,4 +150,7 @@ module.exports = {
   fetchSpot: fetchSpot,
   createLead: createLead,
   fitLabel: fitLabel,
+  fetchWellnessSpots: fetchWellnessSpots,
+  matchWellness: matchWellness,
+  WELLNESS_FIELDS: WELLNESS_FIELDS,
 };

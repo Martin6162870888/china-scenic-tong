@@ -1,0 +1,225 @@
+.page {
+    min-height: 100vh;
+    background: #F7F5F0;
+    padding-bottom: 60rpx;
+    /* 适老化：正文比常规页再大一档 */
+    font-size: 34rpx;
+    color: #1A1D1A;
+}
+
+.page.rtl { direction: rtl; }
+.page.rtl .go { transform: scaleX(-1); display: inline-block; }
+
+/* ---------- 头部 ---------- */
+.hero {
+    padding: 40rpx 36rpx 32rpx;
+    background: linear-gradient(180deg, #1D4D3B 0%, #2B5947 100%);
+    color: #F6F4EE;
+}
+
+.hero-kicker {
+    font-size: 28rpx;
+    letter-spacing: 2rpx;
+    opacity: .86;
+}
+
+.hero-title {
+    margin-top: 12rpx;
+    font-size: 44rpx;
+    line-height: 1.35;
+    font-weight: 600;
+}
+
+.hero-debug {
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    opacity: .7;
+}
+
+/* ---------- 人群分流 ---------- */
+.tabs {
+    display: flex;
+    gap: 16rpx;
+    padding: 24rpx 36rpx 8rpx;
+}
+
+.tab {
+    flex: 1;
+    min-height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    border-radius: 20rpx;
+    background: #FFFFFF;
+    border: 1rpx solid rgba(29, 77, 59, .14);
+    color: #3A4034;
+    font-size: 32rpx;
+}
+
+.tab-on {
+    background: #1D4D3B;
+    border-color: #1D4D3B;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* ---------- 筛选 ---------- */
+.filter {
+    padding: 20rpx 36rpx 4rpx;
+}
+
+.filter-head {
+    font-size: 30rpx;
+    color: #6B7263;
+    margin-bottom: 14rpx;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16rpx;
+}
+
+.chip {
+    min-height: 76rpx;
+    padding: 0 28rpx;
+    line-height: 76rpx;
+    border-radius: 38rpx;
+    background: #FFFFFF;
+    border: 1rpx solid rgba(29, 77, 59, .14);
+    font-size: 30rpx;
+    color: #3A4034;
+}
+
+.chip-on {
+    background: rgba(29, 77, 59, .10);
+    border-color: #1D4D3B;
+    color: #1D4D3B;
+    font-weight: 600;
+}
+
+/* ---------- 结果条 ---------- */
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28rpx 36rpx 12rpx;
+}
+
+.bar-count { font-size: 30rpx; color: #6B7263; }
+.bar-clear { font-size: 30rpx; color: #1D4D3B; min-height: 66rpx; line-height: 66rpx; }
+
+/* ---------- 卡片 ---------- */
+.card {
+    margin: 0 36rpx 24rpx;
+    background: #FFFFFF;
+    border-radius: 28rpx;
+    padding: 32rpx;
+    border: 1rpx solid rgba(29, 77, 59, .08);
+}
+
+.card-top {
+    display: flex;
+    align-items: baseline;
+    gap: 12rpx;
+}
+
+.card-name {
+    font-size: 38rpx;
+    font-weight: 600;
+    color: #1A1D1A;
+}
+
+.card-level {
+    font-size: 24rpx;
+    color: #1D4D3B;
+    background: rgba(29, 77, 59, .08);
+    border-radius: 8rpx;
+    padding: 4rpx 10rpx;
+}
+
+.card-where {
+    margin-top: 8rpx;
+    font-size: 28rpx;
+    color: #6B7263;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-top: 18rpx;
+}
+
+.tag {
+    font-size: 24rpx;
+    padding: 6rpx 14rpx;
+    border-radius: 8rpx;
+    background: #F3F1EA;
+    color: #4A5145;
+}
+
+.tag-acc { background: rgba(29, 77, 59, .10); color: #1D4D3B; }
+.tag-hosp { background: rgba(178, 96, 40, .10); color: #A15A24; }
+.tag-stay { background: rgba(58, 96, 160, .10); color: #33588F; }
+
+.card-foot {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    margin-top: 24rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid rgba(29, 77, 59, .08);
+    font-size: 28rpx;
+}
+
+.fit { color: #6B7263; }
+.price { color: #A15A24; }
+.go { margin-left: auto; color: #1D4D3B; font-weight: 600; }
+
+/* ---------- 状态 ---------- */
+.state {
+    padding: 80rpx 36rpx;
+    text-align: center;
+}
+
+.state-text {
+    font-size: 32rpx;
+    color: #6B7263;
+    line-height: 1.7;
+}
+
+.state-action {
+    display: inline-block;
+    margin-top: 32rpx;
+    min-height: 88rpx;
+    line-height: 88rpx;
+    padding: 0 44rpx;
+    border-radius: 44rpx;
+    background: #1D4D3B;
+    color: #FFFFFF;
+    font-size: 32rpx;
+}
+
+.more {
+    margin: 8rpx 36rpx 24rpx;
+    min-height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    border-radius: 44rpx;
+    border: 1rpx solid rgba(29, 77, 59, .2);
+    color: #1D4D3B;
+    font-size: 30rpx;
+}
+
+.more-end {
+    border: none;
+    color: #9AA095;
+    font-size: 26rpx;
+}
+
+.note {
+    padding: 24rpx 36rpx 0;
+    font-size: 24rpx;
+    line-height: 1.7;
+    color: #9AA095;
+}

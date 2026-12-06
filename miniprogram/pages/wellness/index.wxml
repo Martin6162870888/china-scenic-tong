@@ -1,0 +1,116 @@
+<view class="page {{rtl ? 'rtl' : ''}}">
+
+  <view class="hero">
+    <view class="hero-kicker">{{t.w_nav}}</view>
+    <view class="hero-title">{{t.w_lead}}</view>
+    <view class="hero-debug" wx:if="{{debug}}">{{t.w_debug_on}}</view>
+  </view>
+
+  <!-- 人群分流 -->
+  <view class="tabs">
+    <view
+      class="tab {{tab === item.v ? 'tab-on' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="v"
+      data-v="{{item.v}}"
+      bindtap="onTab"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 康养场景 -->
+  <view class="filter">
+    <view class="filter-head">{{t.w_sec_scene}}</view>
+    <view class="chips">
+      <view
+        class="chip {{activeTags.indexOf(item.v) >= 0 ? 'chip-on' : ''}}"
+        wx:for="{{scenes}}"
+        wx:key="v"
+        data-v="{{item.v}}"
+        bindtap="onTag"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 无障碍 -->
+  <view class="filter">
+    <view class="filter-head">{{t.w_sec_access}}</view>
+    <view class="chips">
+      <view
+        class="chip {{activeAccess === item.v ? 'chip-on' : ''}}"
+        wx:for="{{accesses}}"
+        wx:key="v"
+        data-v="{{item.v}}"
+        bindtap="onAccess"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 到院车程 + 长住 -->
+  <view class="filter">
+    <view class="filter-head">{{t.w_sec_hospital}}</view>
+    <view class="chips">
+      <view
+        class="chip {{activeHosp === item.v ? 'chip-on' : ''}}"
+        wx:for="{{hosps}}"
+        wx:key="v"
+        data-v="{{item.v}}"
+        bindtap="onHosp"
+      >{{item.label}}</view>
+      <view class="chip {{longStay ? 'chip-on' : ''}}" bindtap="onLongStay">{{t.w_long_yes}}</view>
+    </view>
+  </view>
+
+  <view class="bar">
+    <text class="bar-count">{{t.w_result.replace('{n}', total)}}</text>
+    <text class="bar-clear" bindtap="onClear">{{t.w_clear}}</text>
+  </view>
+
+  <view class="state" wx:if="{{loading && rows.length === 0}}">
+    <view class="state-text">{{t.w_loading}}</view>
+  </view>
+
+  <view class="state" wx:elif="{{errorMsg}}">
+    <view class="state-text">{{errorMsg}}</view>
+    <view class="state-action" bindtap="onRetry">{{t.retry}}</view>
+  </view>
+
+  <block wx:elif="{{rows.length > 0}}">
+    <view
+      class="card"
+      wx:for="{{rows}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="card-top">
+        <view class="card-name">{{item.name}}</view>
+        <view class="card-level" wx:if="{{item.level}}">{{item.level}}</view>
+      </view>
+      <view class="card-where" wx:if="{{item.where}}">{{item.where}}</view>
+
+      <view class="card-tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:for-item="tg" wx:key="*this">{{tg}}</text>
+        <text class="tag tag-acc" wx:if="{{item.acc}}">{{item.acc}}</text>
+        <text class="tag tag-hosp" wx:if="{{item.hosp}}">{{item.hosp}} min</text>
+        <text class="tag tag-stay" wx:if="{{item.longStay}}">7d+</text>
+      </view>
+
+      <view class="card-foot">
+        <text class="fit" wx:if="{{item.fit}}">{{t.w_fit.replace('{n}', item.fit.a + '-' + item.fit.b)}}</text>
+        <text class="price" wx:if="{{item.price}}">{{t.w_price.replace('{n}', item.price)}}</text>
+        <text class="go">{{t.w_detail}} ›</text>
+      </view>
+    </view>
+
+    <view class="more" wx:if="{{hasMore}}" bindtap="onMore">{{loading ? t.w_loading : t.w_more}}</view>
+    <view class="more more-end" wx:else>{{t.w_no_more}}</view>
+  </block>
+
+  <view class="state" wx:else>
+    <view class="state-text">{{t.w_empty}}</view>
+    <view class="state-action" bindtap="goForm">{{t.w_empty_cta}}</view>
+  </view>
+
+  <view class="note">{{t.w_note}}</view>
+
+</view>

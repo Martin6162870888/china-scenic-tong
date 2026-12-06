@@ -2,6 +2,7 @@
   "pages": [
     "pages/index/index",
     "pages/list/list",
+    "pages/wellness/index",
     "pages/detail/detail",
     "pages/form/form",
     "pages/success/success",
