@@ -15,7 +15,7 @@ const DETAIL_FIELDS = [
   'info_source', 'info_verified_at', 'info_note',
   'ticket_min', 'ticket_max', 'ticket_note', 'price_min', 'price_max', 'price_basis',
   'lng', 'lat',
-  'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name',
+  'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name', 'hospital_level',
   'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic', 'wellness_review',
 ].join(',');
 
@@ -94,7 +94,7 @@ function createLead(payload) {
 
 // 康养专区：在列表字段上追加适老化字段；老数据字段为空时按「未核实」处理
 const WELLNESS_FIELDS = LIST_FIELDS.split(',').concat([
-  'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name',
+  'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name', 'hospital_level',
   'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic',
   'wellness_review',
 ]).join(',');
@@ -119,6 +119,9 @@ function fetchWellnessSpots(filter) {
     });
 }
 
+// 二级及以上的等级写法（与后台/文档口径一致）
+const LEVEL_OK = ['三级甲等', '三级', '二级甲等', '二级'];
+
 // 按当前筛选条件过滤一行；条件为空表示不筛
 function matchWellness(spot, f) {
   const c = f || {};
@@ -131,7 +134,12 @@ function matchWellness(spot, f) {
     if (!hit) return false;
   }
   if (c.access && spot.accessibility_level !== c.access) return false;
-  if (c.hospital && Number(spot.hospital_minutes || 9999) > Number(c.hospital)) return false;
+  if (c.hospital) {
+    // 与 SKILL v1.1 同口径：分钟数达标还不够，医院等级必须是二级及以上
+    const okLevel = LEVEL_OK.indexOf(String(spot.hospital_level || '')) >= 0;
+    if (!okLevel) return false;
+    if (Number(spot.hospital_minutes || 9999) > Number(c.hospital)) return false;
+  }
   if (c.longStay && !spot.long_stay_support) return false;
   return true;
 }

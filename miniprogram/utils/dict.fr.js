@@ -369,6 +369,7 @@ module.exports = {
   wd_clinic: "Infirmerie",
   wd_emerg: "Contact d'urgence",
   wd_unknown: "À vérifier",
+  wd_level_pending: "Niveau à vérifier",
   wd_yes: "Disponible",
   wd_no: "Non fourni",
   wd_min: "min",

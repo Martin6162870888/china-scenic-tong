@@ -253,9 +253,12 @@ function buildWellness(s) {
         {
             k: i18n.t('wd_hospital'),
             v: s.hospital_minutes
-                ? (s.hospital_minutes + ' ' + i18n.t('wd_min') + (s.hospital_name ? ' · ' + s.hospital_name : ''))
+                ? (s.hospital_minutes + ' ' + i18n.t('wd_min') +
+                   (s.hospital_name ? ' · ' + s.hospital_name : '') +
+                   (s.hospital_level ? ' · ' + s.hospital_level : ' · ' + i18n.t('wd_level_pending')))
                 : (has('到院车程') ? unknown : ''),
-            pend: !s.hospital_minutes,
+            // 有分钟数但没有等级 → E 档：照样显示距离，但标「等级待核实」
+            pend: !s.hospital_minutes || !s.hospital_level,
         },
         {
             k: i18n.t('wd_access'),

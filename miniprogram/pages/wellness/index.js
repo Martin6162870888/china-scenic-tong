@@ -6,6 +6,7 @@ const T_KEYS = [
     'w_sec_scene', 'w_sec_access', 'w_sec_hospital', 'w_sec_stay',
     'w_all', 'w_clear', 'w_result', 'w_fit', 'w_price', 'w_call', 'w_detail',
     'w_empty', 'w_empty_cta', 'w_loading', 'w_more', 'w_no_more', 'w_note', 'w_debug_on', 'w_pending',
+    'wd_level_pending',
     'retry',
 ];
 
@@ -181,6 +182,8 @@ Page({
             tags: tags,
             acc: accHit ? i18n.t(accHit.k) : '',
             hosp: s.hospital_minutes ? String(s.hospital_minutes) : '',
+            hospLevel: s.hospital_level || '',
+            levelPending: !!s.hospital_minutes && !s.hospital_level,
             hospName: s.hospital_name || '',
             longStay: !!s.long_stay_support,
             review: (s.wellness_review || []).length,
