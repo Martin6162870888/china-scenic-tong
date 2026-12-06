@@ -106,7 +106,17 @@ Page({
                 const feeNote = i18n.t('d_fee_note');
 
                 // 到达与配套：客户现场最常问的六件事，缺一项就如实跳过并计数
+                // 大交通：有多远写多远，没数据不占位（客户端问得最多的两句话）
+                const railV = s.rail_station
+                    ? (s.rail_station + (s.rail_minutes ? ' · ' + s.rail_minutes + ' ' + i18n.t('wd_min') : ''))
+                    : '';
+                const airV = s.airport_name
+                    ? (s.airport_name + (s.airport_minutes ? ' · ' + s.airport_minutes + ' ' + i18n.t('wd_min') : ''))
+                    : '';
+
                 const practicalRaw = [
+                    { k: i18n.t('d_rail'), v: railV },
+                    { k: i18n.t('d_airport'), v: airV },
                     { k: i18n.t('d_addr'), v: s.address },
                     { k: i18n.t('d_time'), v: s.open_time },
                     { k: i18n.t('d_transport'), v: s.transport },

@@ -16,6 +16,7 @@ const DETAIL_FIELDS = [
   'ticket_min', 'ticket_max', 'ticket_note', 'price_min', 'price_max', 'price_basis',
   'lng', 'lat',
   'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name', 'hospital_level',
+  'rail_station', 'rail_minutes', 'airport_name', 'airport_minutes', 'transport_pickup',
   'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic', 'wellness_review',
 ].join(',');
 
@@ -95,6 +96,7 @@ function createLead(payload) {
 // 康养专区：在列表字段上追加适老化字段；老数据字段为空时按「未核实」处理
 const WELLNESS_FIELDS = LIST_FIELDS.split(',').concat([
   'is_wellness', 'wellness_tags', 'hospital_minutes', 'hospital_name', 'hospital_level',
+  'rail_station', 'rail_minutes', 'airport_name', 'airport_minutes', 'transport_pickup',
   'accessibility_level', 'long_stay_support', 'monthly_price', 'soft_meal', 'clinic',
   'wellness_review',
 ]).join(',');

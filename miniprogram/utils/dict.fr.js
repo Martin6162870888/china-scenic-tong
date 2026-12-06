@@ -131,6 +131,8 @@ module.exports = {
   d_calc_note: "Calculé selon l'effectif, la durée et les repas/hébergement",
   d_fee_note: "Fourchette indicative : limite basse en semaine/basse saison, haute le week-end et en haute saison. Le tarif réel dépend du prix affiché par le site et de la taille du groupe.",
   d_practical: "Accès et services",
+  d_rail: "Gare TGV la plus proche",
+  d_airport: "Aéroport le plus proche",
   d_addr: "Adresse",
   d_time: "Horaires",
   d_transport: "Transport",
