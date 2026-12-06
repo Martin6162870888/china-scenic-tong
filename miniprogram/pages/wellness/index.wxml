@@ -60,6 +60,14 @@
     </view>
   </view>
 
+  <!-- 大交通 -->
+  <view class="filter">
+    <view class="filter-head">{{t.w_sec_transport}}</view>
+    <view class="chips">
+      <view class="chip {{railMax === 45 ? 'chip-on' : ''}}" data-v="45" bindtap="onRail">{{t.w_rail_45}}</view>
+    </view>
+  </view>
+
   <view class="bar">
     <text class="bar-count">{{t.w_result.replace('{n}', total)}}</text>
     <text class="bar-clear" bindtap="onClear">{{t.w_clear}}</text>
@@ -91,6 +99,7 @@
       <view class="card-tags">
         <text class="tag" wx:for="{{item.tags}}" wx:for-item="tg" wx:key="*this">{{tg}}</text>
         <text class="tag tag-acc" wx:if="{{item.acc}}">{{item.acc}}</text>
+        <text class="tag tag-rail" wx:if="{{item.rail}}">{{t.w_rail_short}} {{item.rail}} {{t.wd_min}}</text>
         <text class="tag tag-hosp" wx:if="{{item.hosp}}">{{item.hosp}} min</text>
         <text class="tag tag-stay" wx:if="{{item.longStay}}">7d+</text>
         <text class="tag tag-pending" wx:if="{{item.levelPending}}">{{t.wd_level_pending}}</text>

@@ -3,7 +3,7 @@ const i18n = require('../../utils/i18n');
 
 const T_KEYS = [
     'w_nav', 'w_lead', 'w_tab_family', 'w_tab_group',
-    'w_sec_scene', 'w_sec_access', 'w_sec_hospital', 'w_sec_stay',
+    'w_sec_scene', 'w_sec_access', 'w_sec_hospital', 'w_sec_stay', 'w_sec_transport', 'w_rail_45', 'wd_min',
     'w_all', 'w_clear', 'w_result', 'w_fit', 'w_price', 'w_call', 'w_detail',
     'w_empty', 'w_empty_cta', 'w_loading', 'w_more', 'w_no_more', 'w_note', 'w_debug_on', 'w_pending',
     'wd_level_pending',
@@ -42,6 +42,7 @@ Page({
         activeTags: [],
         activeAccess: '',
         activeHosp: 0,
+        railMax: 0,
         longStay: false,
 
         rows: [],
@@ -125,8 +126,14 @@ Page({
         this.renderList();
     },
 
+    onRail(e) {
+        const v = Number(e.currentTarget.dataset.v);
+        this.setData({ railMax: this.data.railMax === v ? 0 : v });
+        this.renderList();
+    },
+
     onClear() {
-        this.setData({ activeTags: [], activeAccess: '', activeHosp: 0, longStay: false });
+        this.setData({ activeTags: [], activeAccess: '', activeHosp: 0, railMax: 0, longStay: false });
         this.renderList();
     },
 
@@ -154,6 +161,7 @@ Page({
             tags: this.data.activeTags,
             access: this.data.activeAccess,
             hospital: this.data.activeHosp,
+            railMax: this.data.railMax,
             longStay: this.data.longStay,
         };
         // 团体 Tab 只看 20 人以上的承载能力，家庭 Tab 不限
@@ -183,6 +191,7 @@ Page({
             acc: accHit ? i18n.t(accHit.k) : '',
             hosp: s.hospital_minutes ? String(s.hospital_minutes) : '',
             hospLevel: s.hospital_level || '',
+            rail: s.rail_minutes ? String(s.rail_minutes) : '',
             levelPending: !!s.hospital_minutes && !s.hospital_level,
             hospName: s.hospital_name || '',
             longStay: !!s.long_stay_support,

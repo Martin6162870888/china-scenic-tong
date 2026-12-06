@@ -143,6 +143,11 @@ function matchWellness(spot, f) {
     if (Number(spot.hospital_minutes || 9999) > Number(c.hospital)) return false;
   }
   if (c.longStay && !spot.long_stay_support) return false;
+  // 大交通：高铁站到景区的车程（没有数据视为不满足，宁缺不放进结果）
+  if (c.railMax) {
+    const rm = Number(spot.rail_minutes || 9999);
+    if (rm > Number(c.railMax)) return false;
+  }
   return true;
 }
 
